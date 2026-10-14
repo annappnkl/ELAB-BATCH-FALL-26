@@ -12,7 +12,7 @@ const active=grant=>grant && grant.active!==false && (!grant.end || grant.end>Da
 const endDate=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))throw Error('Select an end date.');const midday=new Date(value+'T12:00:00Z');const zone=new Intl.DateTimeFormat('en',{timeZone:'Europe/Berlin',timeZoneName:'shortOffset'}).formatToParts(midday).find(p=>p.type==='timeZoneName').value;const offset=Number(zone.match(/GMT\+(\d+)/)?.[1]||1);const date=Date.parse(value+'T23:59:59.999Z')-offset*3600000;if(!Number.isFinite(date)||date<=Date.now())throw Error('Select a future date.');return date;};
 export function createHandler(accessPage){return {async fetch(request){
  const url=new URL(request.url),secret=process.env.SESSION_SECRET,origin=process.env.APP_ORIGIN;
- const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
+ const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
  const response=(body,status=200,extra={})=>new Response(request.method==='HEAD'?'':body,{status,headers:{...headers,...extra}});
  const page=(message,form='',status=200,extra={})=>response(accessPage(message,form),status,{'Content-Type':'text/html; charset=utf-8',...extra});
  const json=(data,status=200)=>response(JSON.stringify(data),status,{'Content-Type':'application/json'});

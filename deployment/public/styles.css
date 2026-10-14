@@ -123,3 +123,12 @@ ul { list-style: none; padding: 0; margin: 0; }
 
 .credential-pool { max-width: 960px; gap: 12px; }
 .credential-pool .credential, .credential-pool .name-drop { padding: 12px 20px; font-size: 16px; }
+
+.brand-header { display:flex; align-items:center; gap:24px; padding:32px max(clamp(24px, 6vw, 80px), calc((100% - 1440px) / 2)); background:#fff; }
+.brand-header img { display:block; object-fit:contain; }
+.brand-elab { width:124px; height:auto; }
+.brand-tumai { width:118px; height:auto; }
+.brand-divider { height:28px; width:1px; background:var(--line); }
+.access .brand-header, main:not(.page) > .brand-header { padding:0; margin-bottom:32px; background:transparent; }
+.page > .brand-header + .updates-banner { margin-top:0; }
+@media(max-width:540px) { .brand-header { gap:18px; padding-block:24px; } .brand-elab { width:104px; } .brand-tumai { width:100px; } }
