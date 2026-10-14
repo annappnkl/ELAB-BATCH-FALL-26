@@ -1,1 +1,18 @@
-{"outputDirectory":"public","functions":{"api/index.js":{"includeFiles":"private/**"}},"rewrites":[{"source":"/:path*","destination":"/api"}]}
+{
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "private/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api"
+    }
+  ]
+}
