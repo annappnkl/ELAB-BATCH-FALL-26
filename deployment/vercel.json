@@ -1,0 +1,1 @@
+{"outputDirectory":"public","functions":{"api/index.mjs":{"includeFiles":"private/**"}},"rewrites":[{"source":"/:path*","destination":"/api/index"}]}
