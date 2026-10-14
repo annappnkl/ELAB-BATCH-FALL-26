@@ -8,7 +8,7 @@ Connect a persistent Upstash Redis store to this project through Vercel Storage/
 
 ## Access
 
-The Lead page is public and requires no login. It shares the batch overview and anonymous vertical experience cards with the partner page, and previews Selected founders, Midterm and Final packages. Calls to action open an email to Anna. Partners receive a `midterm`, `final`, or `both` package; exact selected profiles and pitch details are rendered on the server only for their package. Existing partner invitations without a package default to Midterm. Admins can preview all packages. Revoked or expired visitors return to the public Lead page; administrator actions remain restricted to Anna and Luisa.
+The Lead page is public and requires no login. It shares the batch overview and anonymous vertical experience cards with the partner page, and previews Selected founders, Midterm and Final packages. Calls to action open an email to Anna. Partners receive a `midterm` or `final` package; exact selected profiles and pitch details are rendered on the server only for their package. Existing partner invitations without a package default to Midterm. Admins can preview each package separately. Revoked or expired visitors return to the public Lead page; administrator actions remain restricted to Anna and Luisa.
 
 Approved profiles belong in `private/selected-founders.json` as objects with `name`, `focus`, `background`, and `packages` (an array of `midterm` / `final`). No profiles have been published yet. Final pitch date and dinner attendance remain to be confirmed. Partner updates currently remain shared across partner packages; do not use them for package-specific founder or pitch details.
 

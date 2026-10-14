@@ -68,7 +68,7 @@ export function createHandler(accessPage){return {async fetch(request){
      }
      if(action==='preview-update'){
       const tier=body.tier==='teaser'?'teaser':'partner';
-      let html=batchPage({partner:tier==='partner',package:'both'});
+      let html=batchPage({partner:tier==='partner',package:'midterm'});
       html=html.replace('<main class="page">',`<div class="updates-banner">Draft preview · ${tier==='teaser'?'Lead — this update will not be visible':'Partner — not published'}</div><main class="page">`);
       if(tier==='partner')html=html.replace('  </main>',`<section><h2>Partner updates</h2><article class="midterm-placeholder"><h3>${escape(String(body.title||'').slice(0,120))}</h3><p style="white-space:pre-wrap">${escape(String(body.body||'').slice(0,5000))}</p></article></section>  </main>`);
       return json({html});
@@ -110,7 +110,7 @@ export function createHandler(accessPage){return {async fetch(request){
   if(!['/','/index.html','/api','/api/index'].includes(url.pathname))return response('Not found',404);
   const preview=admin?url.searchParams.get('preview'):null,role=preview==='teaser'?'teaser':preview==='partner'?'partner':grant.role;
   const requestedPackage=url.searchParams.get('package');
-  const partnerPackage=admin?(packages.includes(requestedPackage)?requestedPackage:'both'):(grant.package||'midterm');
+  const partnerPackage=admin?(packages.includes(requestedPackage)?requestedPackage:'midterm'):(grant.package||'midterm');
   let html=batchPage({partner:role!=='teaser',package:partnerPackage});
   if(role!=='teaser'){
    const ids=await redis('LRANGE','elab:updates',0,-1),updates=(await Promise.all(ids.map(id=>read('elab:update:'+id)))).filter(Boolean);
