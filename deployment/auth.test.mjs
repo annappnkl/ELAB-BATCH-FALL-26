@@ -26,17 +26,22 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const call=(path,cookie='',body,extra={})=>handler.fetch(new Request('https://example.test'+path,{method:body?'POST':'GET',headers:{cookie,origin:'https://example.test',...extra},body:body?JSON.stringify(body):undefined}));
  const enter=async token=>{const first=await call('/invite?token='+token);assert.equal(first.status,200);assert.equal(first.headers.get('referrer-policy'),'same-origin');const html=await first.text();const csrf=html.match(/name="csrf" value="([^" ]+)"/)[1];const cookie=first.headers.get('set-cookie').split(';')[0];const res=await handler.fetch(new Request('https://internal.vercel.test/redeem',{method:'POST',headers:{origin:'https://example.test',cookie},body:new URLSearchParams({token,csrf})}));assert.equal(res.status,303);return res.headers.get('set-cookie').split(';')[0];};
  try{
- assert.ok(!(await(await call('/')).text()).includes('37 founders'));
+ const publicHTML=await(await call('/')).text();assert.ok(publicHTML.includes('38 founders'));assert.ok(publicHTML.includes('founder-card'));assert.ok(!publicHTML.includes('class="founder-portrait"'));assert.ok(publicHTML.includes('Meet the 38 founders'));assert.ok(publicHTML.includes('Become a Venture Scout'));assert.ok(!publicHTML.includes('available here from 18 November'));
  const adminCookie=await enter(adminToken),partnerCookie=await enter(partnerToken);
  assert.equal((await call('/invite?token='+partnerToken)).status,410);
  assert.equal((await call('/admin',partnerCookie)).status,403);
- assert.ok((await(await call('/',partnerCookie)).text()).includes('37 founders'));
+ assert.ok((await(await call('/',partnerCookie)).text()).includes('38 founders'));
  const adminHTML=await(await call('/admin',adminCookie)).text();const csrf=adminHTML.match(/const csrf="([^" ]+)"/)[1];
  const api=(action,body,cookie=adminCookie)=>call('/admin/api/'+action,cookie,body,{'X-CSRF-Token':csrf});
  assert.equal((await api('invite',{email:'stranger@example.test',role:'admin',inviteDate:'2099-01-01'})).status,400);
  const inv=await(await api('invite',{email:'guest@example.test',role:'teaser',inviteDate:'2099-01-01'})).json();assert.ok(inv.link);
  const teaserCookie=await enter(new URL(inv.link).searchParams.get('token'));
- const leadHTML=await(await call('/',teaserCookie)).text();assert.ok(!leadHTML.includes('Midterm pitch preview'));assert.ok(!leadHTML.includes('founder-card'));assert.ok(!leadHTML.includes('37 founders</li><li'));assert.ok(leadHTML.includes('Experience across the batch'));assert.ok(!leadHTML.includes('Updates on'));assert.ok(leadHTML.includes('25 November 2026'));
+ const leadHTML=await(await call('/',teaserCookie)).text();assert.ok(leadHTML.includes('founder-card'));assert.ok(leadHTML.includes('Meet the 38 founders'));assert.ok(leadHTML.includes('Venture Champion'));assert.ok(leadHTML.includes('Week of 23 November 2026'));assert.ok(!leadHTML.includes('available here from 18 November'));
+ const midtermHTML=await(await call('/',partnerCookie)).text();assert.ok(midtermHTML.includes('available here from 18 November'));assert.ok(midtermHTML.includes('class="founder-portrait"'));assert.ok(!midtermHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));
+ const finalInvite=await(await api('invite',{email:'final@example.test',role:'partner',package:'final',signedPaid:true,endDate:'2099-02-01',inviteDate:'2099-01-01'})).json();
+ const finalCookie=await enter(new URL(finalInvite.link).searchParams.get('token'));
+ const finalHTML=await(await call('/',finalCookie)).text();assert.ok(finalHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));assert.ok(!finalHTML.includes('available here from 18 November'));
+ const tamperedHTML=await(await call('/?preview=partner&package=both',partnerCookie)).text();assert.ok(!tamperedHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));
  assert.equal((await api('invite',{email:'unpaid@example.test',role:'partner',endDate:'2027-02-28',inviteDate:'2026-10-21'})).status,400);
  assert.equal((await api('update',{title:'Update <script>',body:'Partner-only detail'},partnerCookie)).status,403);
  await api('update',{title:'Update <script>',body:'Partner-only detail'});
@@ -47,8 +52,8 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const partnerDraft=await(await api('preview-update',{tier:'partner',title:'Secret',body:'Draft detail'})).json();assert.ok(partnerDraft.html.includes('Draft detail'));
  const listing=await(await api('list')).json();const david=listing.people.find(p=>p.email==='david.hamala@osborneclarke.com');
  await api('extend',{id:david.id,endDate:'2027-02-28'});assert.equal(JSON.parse(db.get('elab:grant:'+david.id)).end,Date.parse('2027-02-28T23:59:59.999+01:00'));
- await api('revoke',{id:david.id});assert.ok(!(await(await call('/',partnerCookie)).text()).includes('37 founders'));
- const guest=listing.people.find(p=>p.email==='guest@example.test');const record=JSON.parse(db.get('elab:grant:'+guest.id));record.end=Date.now()-1;db.set('elab:grant:'+guest.id,JSON.stringify(record));assert.ok(!(await(await call('/',teaserCookie)).text()).includes('37 founders'));
+ await api('revoke',{id:david.id});assert.ok((await(await call('/',partnerCookie)).text()).includes('Become a Venture Scout'));
+ const guest=listing.people.find(p=>p.email==='guest@example.test');const record=JSON.parse(db.get('elab:grant:'+guest.id));record.end=Date.now()-1;db.set('elab:grant:'+guest.id,JSON.stringify(record));assert.ok((await(await call('/',teaserCookie)).text()).includes('Become a Venture Scout'));
  globalThis.fetch=async()=>{throw Error('offline');};assert.equal((await call('/',adminCookie)).status,503);
  }finally{globalThis.fetch=oldFetch;}
 });

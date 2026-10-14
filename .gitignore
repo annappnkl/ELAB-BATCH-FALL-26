@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+review/
+
+.local-secrets/
+
+# Private founder/team working notes; never commit.
+.local-notes/

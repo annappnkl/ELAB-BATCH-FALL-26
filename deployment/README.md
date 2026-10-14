@@ -8,7 +8,11 @@ Connect a persistent Upstash Redis store to this project through Vercel Storage/
 
 ## Access
 
-Two audiences: `teaser` (Lead in the interface) sees batch size, broad verticals, six pooled credentials and the next pitch date only, for seven days from activation; `partner` sees the evolving page and updates through the configured partnership end date. `admin` is restricted to Anna and Luisa's approved email addresses and has ongoing access. Browser sessions last up to one year; server-side access records are checked on every request, so revocation and end dates apply immediately. Date fields expire at the end of the selected day in Europe/Berlin.
+The Lead page is public and requires no login. It shares the batch overview and anonymous vertical experience cards with the partner page, and previews Selected founders, Midterm and Final packages. Calls to action open an email to Anna. Partners receive a `midterm`, `final`, or `both` package; exact selected profiles and pitch details are rendered on the server only for their package. Existing partner invitations without a package default to Midterm. Admins can preview all packages. Revoked or expired visitors return to the public Lead page; administrator actions remain restricted to Anna and Luisa.
+
+Approved profiles belong in `private/selected-founders.json` as objects with `name`, `focus`, `background`, and `packages` (an array of `midterm` / `final`). No profiles have been published yet. Final pitch date and dinner attendance remain to be confirmed. Partner updates currently remain shared across partner packages; do not use them for package-specific founder or pitch details.
+
+Generate local read-only previews with `node scripts/export-preview.mjs`, then open `local-preview/lead.html`, `midterm.html`, `final.html`, `partner.html`, or `admin.html`. `lib/pages.js` renders the shared layout from `private/batch.html`. Regenerate previews after changing the layout, profiles or styles.
 
 Invitations have a separate activation deadline. GET requests do not consume them, avoiding ordinary email-link scanner consumption. A same-origin confirmation form consumes an invitation atomically in Redis and creates an access record. Invitations are bearer links: they do not verify the recipient's email or lock access to one physical device. Send each link privately. Clearing cookies or changing browsers requires a new invitation.
 
@@ -20,6 +24,6 @@ Updates are plain text, escaped before display. Editing the main batch cards sti
 
 ## Validation
 
-Run `node --test auth.test.mjs`. Tests exercise invitation consumption, access boundaries, admin restrictions, revocation, expiry, date extensions, draft previews, escaping, and fail-closed behavior with simulated persistent storage. Before sharing real links, verify these flows against the deployed Redis store and check anonymous direct URLs cannot expose HTML.
+Run `node --test auth.test.mjs`. Tests exercise invitation consumption, access boundaries, admin restrictions, revocation, expiry, date extensions, draft previews, escaping, and fail-closed behavior with simulated persistent storage. Before sharing real links, verify these flows against the deployed Redis store and check anonymous requests expose only the public page, never exact profiles or package-specific pitch details.
 
-Partner invitation creation requires administrator confirmation that the contract is signed and payment received. Leads do not see the detailed vertical cards, midterm lineup placeholder, or updates. No traction counters are displayed until verified figures are supplied.
+Partner invitation creation requires administrator confirmation that the contract is signed and payment received. Leads see the detailed anonymous vertical cards and package previews, but no exact founder profiles, unlocked pitch previews or partner updates. No traction counters are displayed until verified figures are supplied.

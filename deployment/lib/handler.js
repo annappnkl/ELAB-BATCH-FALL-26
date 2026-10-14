@@ -1,7 +1,7 @@
-import {readFileSync} from 'node:fs';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {redis,read,write,grantKey,redeem} from './store.js';
 import {adminPage,isAdmin,adminEmails} from './admin.js';
+import {batchPage,packages} from './pages.js';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sign=(value,secret)=>createHmac('sha256',secret).update(value).digest('base64url');
 const equal=(a,b)=>typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -16,6 +16,8 @@ export function createHandler(accessPage){return {async fetch(request){
  const response=(body,status=200,extra={})=>new Response(request.method==='HEAD'?'':body,{status,headers:{...headers,...extra}});
  const page=(message,form='',status=200,extra={})=>response(accessPage(message,form),status,{'Content-Type':'text/html; charset=utf-8',...extra});
  const json=(data,status=200)=>response(JSON.stringify(data),status,{'Content-Type':'application/json'});
+ const publicPage=()=>response(batchPage(),200,{'Content-Type':'text/html; charset=utf-8'});
+ if(['GET','HEAD'].includes(request.method)&&['/','/index.html','/api','/api/index'].includes(url.pathname)&&!(request.headers.get('cookie')||'').includes('elab_session='))return publicPage();
  if(!secret || secret.length<32 || !origin)return page('Partner access is being configured. Please try again later.','',503);
  const cookies=Object.fromEntries((request.headers.get('cookie')||'').split(';').map(s=>s.trim().split(/=(.*)/s)).filter(s=>s[0]).map(s=>[s[0],s[1]||'']));
  const session=unpack(cookies.elab_session,secret);
@@ -48,10 +50,11 @@ export function createHandler(accessPage){return {async fetch(request){
       if(!['partner','teaser'].includes(body.role))throw Error('Select an access type.');
       if(body.role==='partner' && body.signedPaid!=='on' && body.signedPaid!==true)throw Error('Confirm the contract is signed and payment received before granting partner access.');
       if(adminEmails.includes(email))throw Error('Internal admins use their administrator invitations.');
+      const partnerPackage=body.package||'midterm';if(body.role==='partner'&&!packages.includes(partnerPackage))throw Error('Select a partnership package.');
       const expires=endDate(body.inviteDate),end=body.role==='partner'?endDate(body.endDate):null;
       if(end && expires>end)throw Error('The invitation deadline must be before partnership access ends.');
       const token=randomBytes(32).toString('base64url'),id=hash(token);
-      await write('elab:invite:'+id,{email,role:body.role,expires,end,createdBy:grant.email});await redis('SADD','elab:invites',id);
+      await write('elab:invite:'+id,{email,role:body.role,package:body.role==='partner'?partnerPackage:null,expires,end,createdBy:grant.email});await redis('SADD','elab:invites',id);
       const link=origin+'/invite?token='+token;
       return json({link,message:`You’re invited to the TUM.ai E-Lab Fall 2026 ${body.role==='partner'?'partner preview':'teaser'}.\n\n${link}\n\nAccept by ${body.inviteDate}. This link works once; open it in the browser you want to use. ${end?'Your access lasts through '+body.endDate+'.':'Teaser access lasts one week from activation.'}\n\nPlease keep this personal invitation private.`});
      }
@@ -65,7 +68,7 @@ export function createHandler(accessPage){return {async fetch(request){
      }
      if(action==='preview-update'){
       const tier=body.tier==='teaser'?'teaser':'partner';
-      let html=readFileSync(new URL(tier==='teaser'?'../private/teaser.html':'../private/index.html',import.meta.url),'utf8');
+      let html=batchPage({partner:tier==='partner',package:'both'});
       html=html.replace('<main class="page">',`<div class="updates-banner">Draft preview · ${tier==='teaser'?'Lead — this update will not be visible':'Partner — not published'}</div><main class="page">`);
       if(tier==='partner')html=html.replace('  </main>',`<section><h2>Partner updates</h2><article class="midterm-placeholder"><h3>${escape(String(body.title||'').slice(0,120))}</h3><p style="white-space:pre-wrap">${escape(String(body.body||'').slice(0,5000))}</p></article></section>  </main>`);
       return json({html});
@@ -96,17 +99,19 @@ export function createHandler(accessPage){return {async fetch(request){
    let invite=await read('elab:invite:'+id);if(!invite){try{invite=JSON.parse(process.env.PARTNER_INVITATIONS||'{}')[id];}catch{}}
    if(!invite||invite.revoked||invite.expires<=Date.now()||!['partner','teaser','admin'].includes(invite.role))return page('This invitation has expired or is invalid.','',410);
    if(invite.role==='admin'&&!adminEmails.includes(invite.email))return page('Invalid administrator invitation.','',403);
-   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,active:true,activated:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
+   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,package:invite.package||'midterm',active:true,activated:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
    if(!active(newGrant))return page('This access period has ended.','',410);
    if(await redeem(id,newGrant,now,invite.expires)!==1)return page('This invitation has already been used. Please request a new link.','',410);
    const tokenSession=pack({id:newGrant.id,expires:now+365*86400000},secret);
    return response('',303,{'Location':newGrant.role==='admin'?'/admin':'/','Set-Cookie':`elab_session=${tokenSession}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000`});
   }
   if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405);
-  if(!grant)return page('Use your personal invitation link to access the preview.');
+  if(!grant)return ['/', '/index.html','/api','/api/index'].includes(url.pathname)?publicPage():response('Not found',404);
   if(!['/','/index.html','/api','/api/index'].includes(url.pathname))return response('Not found',404);
   const preview=admin?url.searchParams.get('preview'):null,role=preview==='teaser'?'teaser':preview==='partner'?'partner':grant.role;
-  let html=readFileSync(new URL(role==='teaser'?'../private/teaser.html':'../private/index.html',import.meta.url),'utf8');
+  const requestedPackage=url.searchParams.get('package');
+  const partnerPackage=admin?(packages.includes(requestedPackage)?requestedPackage:'both'):(grant.package||'midterm');
+  let html=batchPage({partner:role!=='teaser',package:partnerPackage});
   if(role!=='teaser'){
    const ids=await redis('LRANGE','elab:updates',0,-1),updates=(await Promise.all(ids.map(id=>read('elab:update:'+id)))).filter(Boolean);
    if(updates.length)html=html.replace('  </main>',`<section class="partner-updates"><h2>Partner updates</h2>${updates.map(update=>`<article class="midterm-placeholder"><h3>${escape(update.title)}</h3><p style="white-space:pre-wrap">${escape(update.body)}</p></article>`).join('')}</section>  </main>`);
