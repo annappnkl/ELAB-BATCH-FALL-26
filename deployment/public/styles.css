@@ -233,3 +233,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 .alumni-metrics strong { font-size:clamp(19px,1.65vw,23px); }
 @media(max-width:1100px) { .alumni-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:700px) { .alumni-metrics li { min-width:0; } }
+
+.past-highlights summary { cursor:pointer; font-size:clamp(22px,3vw,32px); letter-spacing:-.035em; padding:12px 0; }
+.past-highlights details[open] summary { margin-bottom:28px; }
+.past-highlights summary:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
