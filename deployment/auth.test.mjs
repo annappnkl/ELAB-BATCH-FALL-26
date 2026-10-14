@@ -1,18 +1,54 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {scryptSync} from 'node:crypto';
-import handler from './api/index.mjs';
-test('server protects content, authenticates, and rejects forged/revoked sessions',async()=>{
- process.env.SESSION_SECRET='test-secret-that-is-at-least-32-characters';
- process.env.PARTNER_CREDENTIALS=JSON.stringify({hamala:{salt:'test-salt',hash:scryptSync('test-password','test-salt',32).toString('hex')}});
- const get=(path='/',cookie='')=>handler.fetch(new Request('https://example.test'+path,{headers:{cookie}}));
- for(const path of ['/','/index.html','/private/index.html','/api/index']){const text=await(await get(path)).text();assert.ok(text.includes('Partner access'));assert.ok(!text.includes('37 founders'));}
- const post=async(password,origin='https://example.test')=>handler.fetch(new Request('https://example.test/login',{method:'POST',headers:{origin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({name:'hamala',password})}));
- assert.equal((await post('wrong')).status,401);
- assert.equal((await post('test-password','https://evil.test')).status,403);
- const success=await post('test-password');assert.equal(success.status,303);
- const cookie=success.headers.get('set-cookie').split(';')[0];
- assert.ok((await(await get('/',cookie)).text()).includes('37 founders'));
- assert.ok(!(await(await get('/',cookie+'x')).text()).includes('37 founders'));
- process.env.PARTNER_CREDENTIALS='{}';assert.equal((await get('/',cookie)).status,503);
+import {createHash} from 'node:crypto';
+import handler from './api/index.js';
+const hash=s=>createHash('sha256').update(s).digest('hex');
+test('invitation access, admin controls, tier previews, expiry, and revocation',async()=>{
+ process.env.SESSION_SECRET='test-session-secret-with-at-least-32-characters';
+ process.env.APP_ORIGIN='https://example.test';
+ delete process.env.UPSTASH_REDIS_REST_URL;
+ delete process.env.UPSTASH_REDIS_REST_TOKEN;
+ process.env.KV_REST_API_URL='https://redis.test';
+ process.env.KV_REST_API_TOKEN='test';
+ const adminToken='a'.repeat(43),partnerToken='p'.repeat(43);
+ process.env.PARTNER_INVITATIONS=JSON.stringify({[hash(adminToken)]:{email:'anna.papanakli@tum-ai.com',role:'admin',expires:Date.now()+86400000},[hash(partnerToken)]:{email:'david.hamala@osborneclarke.com',role:'partner',end:Date.now()+86400000,expires:Date.now()+86400000}});
+ const db=new Map(),sets=new Map(),lists=new Map();const oldFetch=globalThis.fetch;
+ globalThis.fetch=async(url,options)=>{assert.equal(url,'https://redis.test');const [command,...args]=JSON.parse(options.body);let result=null;
+ if(command==='GET')result=db.get(args[0])??null;
+ if(command==='SET'){db.set(args[0],args[1]);result='OK';}
+ if(command==='SADD'){const set=sets.get(args[0])||new Set();set.add(args[1]);sets.set(args[0],set);result=1;}
+ if(command==='SMEMBERS')result=[...(sets.get(args[0])||[])];
+ if(command==='LRANGE')result=lists.get(args[0])||[];
+ if(command==='LPUSH'){const list=lists.get(args[0])||[];list.unshift(args[1]);lists.set(args[0],list);result=list.length;}
+ if(command==='LREM'){lists.set(args[0],(lists.get(args[0])||[]).filter(x=>x!==args[2]));result=1;}
+ if(command==='EVAL'){const [,count,used,grant,index,invite,value,now,expires,id]=args;assert.equal(count,4);const record=db.get(invite);if(db.has(used)||Number(expires)<=Number(now)||(record&&JSON.parse(record).revoked))result=0;else{db.set(used,'used');db.set(grant,value);const set=sets.get(index)||new Set();set.add(id);sets.set(index,set);result=1;}}
+ return Response.json({result});};
+ const call=(path,cookie='',body,extra={})=>handler.fetch(new Request('https://example.test'+path,{method:body?'POST':'GET',headers:{cookie,origin:'https://example.test',...extra},body:body?JSON.stringify(body):undefined}));
+ const enter=async token=>{const first=await call('/invite?token='+token);assert.equal(first.status,200);const html=await first.text();const csrf=html.match(/name="csrf" value="([^" ]+)"/)[1];const cookie=first.headers.get('set-cookie').split(';')[0];const res=await handler.fetch(new Request('https://internal.vercel.test/redeem',{method:'POST',headers:{origin:'https://example.test',cookie},body:new URLSearchParams({token,csrf})}));assert.equal(res.status,303);return res.headers.get('set-cookie').split(';')[0];};
+ try{
+ assert.ok(!(await(await call('/')).text()).includes('37 founders'));
+ const adminCookie=await enter(adminToken),partnerCookie=await enter(partnerToken);
+ assert.equal((await call('/invite?token='+partnerToken)).status,410);
+ assert.equal((await call('/admin',partnerCookie)).status,403);
+ assert.ok((await(await call('/',partnerCookie)).text()).includes('37 founders'));
+ const adminHTML=await(await call('/admin',adminCookie)).text();const csrf=adminHTML.match(/const csrf="([^" ]+)"/)[1];
+ const api=(action,body,cookie=adminCookie)=>call('/admin/api/'+action,cookie,body,{'X-CSRF-Token':csrf});
+ assert.equal((await api('invite',{email:'stranger@example.test',role:'admin',inviteDate:'2099-01-01'})).status,400);
+ const inv=await(await api('invite',{email:'guest@example.test',role:'teaser',inviteDate:'2099-01-01'})).json();assert.ok(inv.link);
+ const teaserCookie=await enter(new URL(inv.link).searchParams.get('token'));
+ const leadHTML=await(await call('/',teaserCookie)).text();assert.ok(!leadHTML.includes('Midterm pitch preview'));assert.ok(!leadHTML.includes('founder-card'));assert.ok(!leadHTML.includes('37 founders</li><li'));assert.ok(leadHTML.includes('Experience across the batch'));assert.ok(!leadHTML.includes('Updates on'));assert.ok(leadHTML.includes('25 November 2026'));
+ assert.equal((await api('invite',{email:'unpaid@example.test',role:'partner',endDate:'2027-02-28',inviteDate:'2026-10-21'})).status,400);
+ assert.equal((await api('update',{title:'Update <script>',body:'Partner-only detail'},partnerCookie)).status,403);
+ await api('update',{title:'Update <script>',body:'Partner-only detail'});
+ assert.ok((await(await call('/',partnerCookie)).text()).includes('Update &lt;script&gt;'));
+ assert.ok(!(await(await call('/',teaserCookie)).text()).includes('Partner-only detail'));
+ assert.ok(!(await(await call('/?preview=teaser',adminCookie)).text()).includes('Partner-only detail'));
+ const draft=await(await api('preview-update',{tier:'teaser',title:'Secret',body:'Draft detail'})).json();assert.ok(!draft.html.includes('Draft detail'));
+ const partnerDraft=await(await api('preview-update',{tier:'partner',title:'Secret',body:'Draft detail'})).json();assert.ok(partnerDraft.html.includes('Draft detail'));
+ const listing=await(await api('list')).json();const david=listing.people.find(p=>p.email==='david.hamala@osborneclarke.com');
+ await api('extend',{id:david.id,endDate:'2027-02-28'});assert.equal(JSON.parse(db.get('elab:grant:'+david.id)).end,Date.parse('2027-02-28T23:59:59.999+01:00'));
+ await api('revoke',{id:david.id});assert.ok(!(await(await call('/',partnerCookie)).text()).includes('37 founders'));
+ const guest=listing.people.find(p=>p.email==='guest@example.test');const record=JSON.parse(db.get('elab:grant:'+guest.id));record.end=Date.now()-1;db.set('elab:grant:'+guest.id,JSON.stringify(record));assert.ok(!(await(await call('/',teaserCookie)).text()).includes('37 founders'));
+ globalThis.fetch=async()=>{throw Error('offline');};assert.equal((await call('/',adminCookie)).status,503);
+ }finally{globalThis.fetch=oldFetch;}
 });
