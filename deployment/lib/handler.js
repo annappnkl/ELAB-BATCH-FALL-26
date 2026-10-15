@@ -166,7 +166,7 @@ export function createHandler(accessPage){return {async fetch(request){
   const preview=admin?url.searchParams.get('preview'):null,role=preview==='teaser'?'teaser':preview==='partner'?'partner':grant.role;
   const requestedPackage=url.searchParams.get('package');
   const partnerPackage=admin?(packages.includes(requestedPackage)?requestedPackage:'midterm'):(grant.package||'midterm');
-  let html=batchPage({partner:role!=='teaser',package:partnerPackage});
+  let html=batchPage({partner:role!=='teaser',package:partnerPackage,vertical:url.searchParams.get('vertical'),preview:preview==='partner'});
   if(role!=='teaser'){
    const ids=await redis('LRANGE','elab:updates',0,-1),updates=(await Promise.all(ids.map(id=>read('elab:update:'+id)))).filter(Boolean);
    if(updates.length)html=html.replace('  </main>',`<section class="partner-updates"><h2>Partner updates</h2>${updates.map(update=>`<article class="midterm-placeholder"><h3>${escape(update.title)}</h3><p style="white-space:pre-wrap">${escape(update.body)}</p></article>`).join('')}</section>  </main>`);

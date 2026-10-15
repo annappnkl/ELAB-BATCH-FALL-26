@@ -77,6 +77,18 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(midtermHTML.includes('<details><summary>Past E-Lab highlights</summary>'));
  assert.ok(leadHTML.includes('Founders from past batches'));
  assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,21);
+ assert.ok(midtermHTML.indexOf('aria-label="Stage distribution"')<midtermHTML.indexOf('aria-label="Batch verticals"'));
+ const roboticsHTML=await(await call('/?vertical=robotics',partnerCookie)).text();
+ assert.equal((roboticsHTML.match(/data-founder=/g)||[]).length,5);
+ assert.ok(roboticsHTML.includes('data-founder="founder-03"'));
+ assert.ok(!roboticsHTML.includes('data-founder="founder-06"'));
+ assert.ok(roboticsHTML.includes('Show all founders'));
+ assert.ok(!roboticsHTML.includes('id="final"'));
+ const invalidFilterHTML=await(await call('/?vertical=unknown',partnerCookie)).text();
+ assert.equal((invalidFilterHTML.match(/data-founder=/g)||[]).length,21);
+ const adminFilterHTML=await(await call('/?preview=partner&package=final&vertical=robotics',adminCookie)).text();
+ assert.ok(adminFilterHTML.includes('preview=partner&amp;package=final&amp;vertical=trade#current-founders'));
+ assert.ok(adminFilterHTML.includes('id="final"'));
  assert.ok(midtermHTML.includes('id="midterm"'));
  assert.ok(!midtermHTML.includes('id="final"'));
  assert.ok(!midtermHTML.includes('Venture Champion'));

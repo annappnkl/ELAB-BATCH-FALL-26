@@ -19,7 +19,8 @@
     ],
     "photo": "portrait-01.jpeg",
     "firstName": "Jan",
-    "education": "Master of Public Policy"
+    "education": "Master of Public Policy",
+    "verticalGroup": "robotics"
   },
   {
     "id": "founder-06",
@@ -41,7 +42,8 @@
     ],
     "photo": "portrait-06.jpeg",
     "firstName": "Eklavya",
-    "education": "BSc Physics · BSc Mathematics"
+    "education": "BSc Physics · BSc Mathematics",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-24",
@@ -63,7 +65,8 @@
     ],
     "photo": "portrait-24.jpeg",
     "firstName": "Ahmed",
-    "education": "MSc Computational Science and Engineering"
+    "education": "MSc Computational Science and Engineering",
+    "verticalGroup": "spatial"
   },
   {
     "id": "founder-27",
@@ -85,7 +88,8 @@
     ],
     "photo": "portrait-27.jpeg",
     "firstName": "Simon",
-    "education": "MSc Information Systems"
+    "education": "MSc Information Systems",
+    "verticalGroup": "supply"
   },
   {
     "id": "founder-32",
@@ -105,7 +109,8 @@
     ],
     "photo": "portrait-32.jpeg",
     "firstName": "Aditi",
-    "education": "MSc Communication and Electronics Engineering"
+    "education": "MSc Communication and Electronics Engineering",
+    "verticalGroup": "hardware"
   },
   {
     "id": "founder-02",
@@ -129,7 +134,8 @@
     ],
     "photo": "portrait-02.jpeg",
     "firstName": "Lukas",
-    "education": "MSc Robotics, Cognition and Intelligence"
+    "education": "MSc Robotics, Cognition and Intelligence",
+    "verticalGroup": "robotics"
   },
   {
     "id": "founder-30",
@@ -149,7 +155,8 @@
     ],
     "photo": "portrait-30.jpeg",
     "firstName": "Stephan",
-    "education": "MSc Finance studies"
+    "education": "MSc Finance studies",
+    "verticalGroup": "finance"
   },
   {
     "id": "founder-07",
@@ -170,7 +177,8 @@
     ],
     "photo": "portrait-07.jpeg",
     "firstName": "Luis",
-    "education": "MSc Mechanical Engineering"
+    "education": "MSc Mechanical Engineering",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-16",
@@ -194,7 +202,8 @@
     ],
     "photo": "portrait-16.jpeg",
     "firstName": "Greta",
-    "education": "BA Economics and Management"
+    "education": "BA Economics and Management",
+    "verticalGroup": "trade"
   },
   {
     "id": "founder-03",
@@ -216,7 +225,8 @@
     ],
     "firstName": "Laura",
     "photo": "portrait-03.jpeg",
-    "education": "MSc Robotics, Systems and Control"
+    "education": "MSc Robotics, Systems and Control",
+    "verticalGroup": "robotics"
   },
   {
     "id": "founder-19",
@@ -237,7 +247,8 @@
     ],
     "photo": "portrait-19.jpeg",
     "firstName": "Bruno",
-    "education": "MSc Robotic Systems Engineering"
+    "education": "MSc Robotic Systems Engineering",
+    "verticalGroup": "climate"
   },
   {
     "id": "founder-25",
@@ -257,7 +268,8 @@
     ],
     "photo": "portrait-25.jpeg",
     "firstName": "Youssef",
-    "education": "MSc Informatics"
+    "education": "MSc Informatics",
+    "verticalGroup": "spatial"
   },
   {
     "id": "founder-17",
@@ -279,7 +291,8 @@
     ],
     "photo": "portrait-17.jpeg",
     "firstName": "Thomas",
-    "education": "MSc Computing, AI and Machine Learning"
+    "education": "MSc Computing, AI and Machine Learning",
+    "verticalGroup": "trade"
   },
   {
     "id": "founder-04",
@@ -300,7 +313,8 @@
     ],
     "photo": "portrait-04.jpeg",
     "firstName": "Gabriel",
-    "education": "BASc Computer Engineering"
+    "education": "BASc Computer Engineering",
+    "verticalGroup": "robotics"
   },
   {
     "id": "founder-09",
@@ -321,7 +335,8 @@
     ],
     "photo": "portrait-09.jpeg",
     "firstName": "Joong-Won",
-    "education": "BSc Computer Science"
+    "education": "BSc Computer Science",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-05",
@@ -342,7 +357,8 @@
     ],
     "photo": "portrait-05.jpeg",
     "firstName": "Tommaso",
-    "education": "BASc Engineering of Computing Systems"
+    "education": "BASc Engineering of Computing Systems",
+    "verticalGroup": "robotics"
   },
   {
     "id": "founder-10",
@@ -362,7 +378,8 @@
       "final"
     ],
     "photo": "portrait-10.jpeg",
-    "firstName": "Kassian"
+    "firstName": "Kassian",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-11",
@@ -383,7 +400,8 @@
     ],
     "photo": "portrait-11.jpeg",
     "firstName": "Rilind",
-    "education": "MSc Computer Science"
+    "education": "MSc Computer Science",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-12",
@@ -405,7 +423,8 @@
     ],
     "photo": "portrait-12.jpeg",
     "firstName": "Eric",
-    "education": "MSc Data Science, LMU Elite Study Group"
+    "education": "MSc Data Science, LMU Elite Study Group",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-14",
@@ -427,7 +446,8 @@
     ],
     "photo": "portrait-14.jpeg",
     "firstName": "Vladyslav",
-    "education": "MSc Computer Science, AI specialization"
+    "education": "MSc Computer Science, AI specialization",
+    "verticalGroup": "enterprise"
   },
   {
     "id": "founder-13",
@@ -449,6 +469,7 @@
     ],
     "photo": "portrait-13.jpeg",
     "firstName": "Lasse",
-    "education": "MSc Finance and Information Management"
+    "education": "MSc Finance and Information Management",
+    "verticalGroup": "enterprise"
   }
 ]

@@ -256,3 +256,12 @@ ul { list-style: none; padding: 0; margin: 0; }
 .individual-founders .founder-first-name { margin:0; font-size:26px; font-weight:500; color:var(--ink); }
 
 .package-heading .package-inclusion { margin-top:12px; }
+
+.overview .vertical-stats { margin-top:36px; gap:12px; }
+.vertical-filter { display:block; color:var(--ink); text-decoration:none; transition:background .15s,color .15s; }
+.vertical-filter:hover,.vertical-filter.is-active { background:var(--ink); color:white; border-color:var(--ink); }
+.vertical-filter:focus-visible { outline:2px solid var(--ink); outline-offset:4px; }
+.founder-filter-summary { margin:-24px 0 32px; font-size:18px; color:var(--muted); }
+.founder-filter-summary a { display:inline-block; margin-left:16px; color:var(--ink); }
+#current-founders,.founder-card[id] { scroll-margin-top:24px; }
+@media(max-width:600px) { .overview .vertical-stats { margin-top:28px; } }
