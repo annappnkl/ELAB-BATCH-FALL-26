@@ -95,12 +95,15 @@
     "id": "founder-32",
     "vertical": "Industrial hardware",
     "institutions": [
-      "TUM"
+      "TUM",
+      "UnternehmerTUM XPLORE"
     ],
     "chips": [
       "Published research in 5G security (IEEE)",
       "Best pitch award at a KPMG event",
-      "Embedded systems and IoT hardware"
+      "Winner, START Sprint Hackathon",
+      "DAAD WISE scholar",
+      "Secured a prototyping grant"
     ],
     "line": "Building wearables that give factory workers real-time feedback.",
     "packages": [
