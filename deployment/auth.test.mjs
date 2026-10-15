@@ -77,6 +77,10 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(midtermHTML.includes('<details><summary>Past E-Lab highlights</summary>'));
  assert.ok(leadHTML.includes('Founders from past batches'));
  assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,26);
+ assert.ok(midtermHTML.includes('Browse 26 founder profiles by vertical'));
+ assert.ok(midtermHTML.includes('aria-label="26 founder profiles">26</span>'));
+ assert.ok(midtermHTML.includes('Robot learning and factory automation<span class="filter-count" aria-label="5 founder profiles">5</span>'));
+ assert.ok(midtermHTML.includes('class="batch-stats"'));
  assert.ok(midtermHTML.indexOf('aria-label="Stage distribution"')<midtermHTML.indexOf('aria-label="Batch verticals"'));
  const roboticsHTML=await(await call('/?vertical=robotics',partnerCookie)).text();
  assert.equal((roboticsHTML.match(/data-founder=/g)||[]).length,5);

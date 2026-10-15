@@ -265,3 +265,14 @@ ul { list-style: none; padding: 0; margin: 0; }
 .founder-filter-summary a { display:inline-block; margin-left:16px; color:var(--ink); }
 #current-founders,.founder-card[id] { scroll-margin-top:24px; }
 @media(max-width:600px) { .overview .vertical-stats { margin-top:28px; } }
+
+.batch-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; max-width:680px; }
+.batch-stat { display:flex; flex-direction:column; gap:8px; padding:4px 0 4px 20px; border-left:3px solid #d8cde8; }
+.batch-stat strong { font-size:48px; font-weight:500; line-height:1; letter-spacing:-.04em; }
+.batch-stat span { font-size:16px; line-height:1.4; color:var(--muted); }
+.filter-label { margin:36px 0 12px; font-size:15px; color:var(--muted); }
+.overview .filter-label + .vertical-stats { margin-top:0; }
+.vertical-filter { display:flex; align-items:center; gap:12px; }
+.filter-count { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 5px; border-radius:999px; background:#f0ebf7; font-size:12px; font-weight:600; flex-shrink:0; }
+.vertical-filter:hover .filter-count,.vertical-filter.is-active .filter-count { background:rgba(255,255,255,.18); }
+@media(max-width:600px) { .batch-stats { gap:14px; } .batch-stat { padding-left:12px; } .batch-stat strong { font-size:36px; } .batch-stat span { font-size:13px; } }
