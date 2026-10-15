@@ -2,6 +2,7 @@ import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {redis,read,write,grantKey,redeem} from './store.js';
 import {adminPage,isAdmin,adminEmails} from './admin.js';
 import {batchPage,packages} from './pages.js';
+import {sendCode,verifyCode} from './email-auth.js';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sign=(value,secret)=>createHmac('sha256',secret).update(value).digest('base64url');
 const equal=(a,b)=>typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -16,7 +17,7 @@ export function createHandler(accessPage){return {async fetch(request){
  const response=(body,status=200,extra={})=>new Response(request.method==='HEAD'?'':body,{status,headers:{...headers,...extra}});
  const page=(message,form='',status=200,extra={})=>response(accessPage(message,form),status,{'Content-Type':'text/html; charset=utf-8',...extra});
  const json=(data,status=200)=>response(JSON.stringify(data),status,{'Content-Type':'application/json'});
- const publicPage=()=>response(batchPage(),200,{'Content-Type':'text/html; charset=utf-8'});
+ const publicPage=()=>response(batchPage().replace('<main', '<nav class="updates-banner" aria-label="Account"><a href="/login">Sign in</a></nav><main'),200,{'Content-Type':'text/html; charset=utf-8'});
  if(['GET','HEAD'].includes(request.method)&&['/','/index.html','/api','/api/index'].includes(url.pathname)&&!(request.headers.get('cookie')||'').includes('elab_session='))return publicPage();
  if(!secret || secret.length<32 || !origin)return page('Partner access is being configured. Please try again later.','',503);
  const cookies=Object.fromEntries((request.headers.get('cookie')||'').split(';').map(s=>s.trim().split(/=(.*)/s)).filter(s=>s[0]).map(s=>[s[0],s[1]||'']));
@@ -27,8 +28,38 @@ export function createHandler(accessPage){return {async fetch(request){
   if(!active(grant))grant=null;
   const admin=isAdmin(grant);
   const csrf=session?sign('admin:'+session.id,secret):'';
+  const loginForm=challenge=>`<form method="post" action="/login"><input type="hidden" name="csrf" value="${escape(challenge)}"><label>Email address<input name="email" type="email" autocomplete="email" required></label><button>Send sign-in code</button></form><p>Use the email address associated with your invitation.</p>`;
+  const loginCodeForm=(challenge,verification)=>`<form method="post" action="/login/verify"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><label>Email verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button>Sign in</button></form><p>Code expires in 10 minutes. <a href="/login">Request a new code</a></p>`;
+  if(url.pathname==='/login'&&request.method==='GET'){
+   const nonce=randomBytes(24).toString('base64url'),challenge=pack({purpose:'login',nonce,expires:Date.now()+900000},secret);
+   return page('Sign in to your existing E-Lab access with an email verification code.',loginForm(challenge),200,{'Set-Cookie':`elab_login=${nonce}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=900`});
+  }
+  if(['/login','/login/verify'].includes(url.pathname)&&request.method==='POST'){
+   if(request.headers.get('origin')!==origin)return page('Please sign in on the partner site.','',403);
+   const text=await request.text();if(text.length>4096)return response('Request too large',413);
+   const form=new URLSearchParams(text),challenge=unpack(form.get('csrf'),secret);
+   if(!challenge||challenge.purpose!=='login'||challenge.expires<=Date.now()||!equal(challenge.nonce,cookies.elab_login))return page('Your sign-in request expired. <a href="/login">Start again</a>.','',403);
+   if(url.pathname==='/login'){
+    const email=String(form.get('email')||'').trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)return page('Enter a valid email address.',loginForm(form.get('csrf')),400);
+    const ids=await redis('SMEMBERS','elab:grants'),grants=await Promise.all(ids.map(id=>read(grantKey(id))));
+    const existing=grants.filter(g=>active(g)&&g.email===email&&['admin','partner','teaser'].includes(g.role)&&(g.role!=='admin'||isAdmin(g))).sort((a,b)=>Number(isAdmin(b))-Number(isAdmin(a))||(b.activated||0)-(a.activated||0))[0];
+    const id=hash('login:'+email),verificationContext={id,nonce:challenge.nonce,email,grantId:existing?.id||'',purpose:'login'};
+    let verification=randomBytes(24).toString('hex');
+    if(existing){try{verification=await sendCode(id,verificationContext,email);}catch(error){if(error.message==='Storage unavailable'||error.message==='Storage is not configured')throw error;return page(escape(error.message),loginForm(form.get('csrf')),400);}}
+    const next=pack({...verificationContext,expires:Date.now()+600000},secret);
+    return page('If this email has active access, a sign-in code has been sent. Check your inbox and spam folder. For first-time access, use your invitation link.',loginCodeForm(next,verification));
+   }
+   const verified=await verifyCode(form.get('verification')||'',(form.get('code')||'').trim(),challenge.nonce,challenge.id||'');
+   if(!verified||verified.purpose!=='login'||verified.grantId!==challenge.grantId||verified.email!==challenge.email)return page('The code is incorrect, expired, or has too many attempts. Try again or request a new code.',loginCodeForm(form.get('csrf'),form.get('verification')||''),400);
+   const existing=await read(grantKey(verified.grantId));
+   if(!active(existing)||existing.email!==verified.email||(existing.role==='admin'&&!isAdmin(existing)))return page('This access has ended. Please request a new invitation.','',403);
+   existing.emailVerifiedAt=Date.now();await write(grantKey(existing.id),existing);
+   const tokenSession=pack({id:existing.id,expires:Date.now()+365*86400000},secret);
+   return response('',303,{'Location':isAdmin(existing)?'/admin':'/','Set-Cookie':`elab_session=${tokenSession}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000`});
+  }
   if(url.pathname.startsWith('/admin')){
-   if(!admin)return page('This area is available to page administrators only.','',403);
+   if(!admin)return page('Sign in with your administrator email to continue.','<p><a href="/login">Sign in</a></p>',403);
    if(url.pathname==='/admin')return response(adminPage(csrf),200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':headers['Content-Security-Policy']+`; script-src 'nonce-${csrf}'; connect-src 'self'`});
    if(url.pathname.startsWith('/admin/api/')){
     const action=url.pathname.slice(11);
@@ -56,7 +87,7 @@ export function createHandler(accessPage){return {async fetch(request){
       const token=randomBytes(32).toString('base64url'),id=hash(token);
       await write('elab:invite:'+id,{email,role:body.role,package:body.role==='partner'?partnerPackage:null,expires,end,createdBy:grant.email});await redis('SADD','elab:invites',id);
       const link=origin+'/invite?token='+token;
-      return json({link,message:`You’re invited to the TUM.ai E-Lab Fall 2026 ${body.role==='partner'?'partner preview':'teaser'}.\n\n${link}\n\nAccept by ${body.inviteDate}. This link works once; open it in the browser you want to use. ${end?'Your access lasts through '+body.endDate+'.':'Teaser access lasts one week from activation.'}\n\nPlease keep this personal invitation private.`});
+      return json({link,message:`You’re invited to the TUM.ai E-Lab Fall 2026 ${body.role==='partner'?'partner preview':'teaser'}.\n\n${link}\n\nAccept by ${body.inviteDate}. Activate this link once by verifying your email. After activation, sign in anytime at ${origin}/login. ${end?'Your access lasts through '+body.endDate+'.':'Teaser access lasts one week from activation.'}\n\nPlease keep this personal invitation private.`});
      }
      if(action==='revoke'){
       const key=body.pending?'elab:invite:'+body.id:grantKey(body.id),record=await read(key);if(!record)throw Error('Access record not found.');
@@ -83,25 +114,40 @@ export function createHandler(accessPage){return {async fetch(request){
    }
    return json({error:'Not found'},404);
   }
+  const invitation=async id=>{let invite=await read('elab:invite:'+id);if(!invite){try{invite=JSON.parse(process.env.PARTNER_INVITATIONS||'{}')[id];}catch{}}return invite;};
+  const validInvite=invite=>invite&&!invite.revoked&&invite.expires>Date.now()&&['partner','teaser','admin'].includes(invite.role)&&(invite.role!=='admin'||adminEmails.includes(invite.email))&&(invite.role!=='partner'||!invite.end||invite.end>Date.now());
+  const sendForm=(token,challenge,verification='')=>`<form method="post" action="/redeem"><input type="hidden" name="token" value="${escape(token)}"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><button>${verification?'Send a new code':'Send verification code'}</button></form>`;
+  const codeForm=(token,challenge,verification)=>`<form method="post" action="/verify"><input type="hidden" name="token" value="${escape(token)}"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><label>Email verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button>Verify email and open preview</button></form><p>Code expires in 10 minutes.</p>${sendForm(token,challenge,verification)}`;
   if(url.pathname==='/invite' && request.method==='GET'){
-   const token=url.searchParams.get('token')||'',id=hash(token);let invite=await read('elab:invite:'+id);
-   if(!invite){try{invite=JSON.parse(process.env.PARTNER_INVITATIONS||'{}')[id];}catch{}}
-   if(!/^[A-Za-z0-9_-]{43}$/.test(token)||!invite||invite.revoked||invite.expires<=Date.now())return page('This invitation has expired or is invalid. Please request a new link.','',410);
-   if(await redis('GET','elab:used:'+id))return page('This invitation has already been used. Use your original browser or request a new link.','',410);
+   const token=url.searchParams.get('token')||'',id=hash(token),invite=await invitation(id);
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token)||!validInvite(invite))return page('This invitation has expired or is invalid. Please request a new link.','',410);
+   if(await redis('GET','elab:used:'+id))return page('This invitation has already been used. <a href="/login">Sign in with your email</a> to access your account.','',410);
    const nonce=randomBytes(24).toString('base64url'),challenge=pack({id,nonce,expires:Date.now()+900000},secret);
-   return page('Accept your invitation to open the preview.',`<form method="post" action="/redeem"><input type="hidden" name="token" value="${token}"><input type="hidden" name="csrf" value="${challenge}"><button>Open preview</button></form>`,200,{'Set-Cookie':`elab_invite=${nonce}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=900`});
+   return page('Verify your email to activate your invitation. We will send a code to the invited email address.',sendForm(token,challenge),200,{'Set-Cookie':`elab_invite=${nonce}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=900`});
   }
-  if(url.pathname==='/redeem' && request.method==='POST'){
+  if(['/redeem','/verify'].includes(url.pathname) && request.method==='POST'){
    if(request.headers.get('origin')!==origin)return page('Please reopen your invitation on the partner site.','',403);
    const text=await request.text();if(text.length>4096)return response('Request too large',413);
    const form=new URLSearchParams(text),token=form.get('token')||'',id=hash(token),challenge=unpack(form.get('csrf'),secret);
-   if(!challenge||challenge.id!==id||challenge.expires<=Date.now()||!equal(challenge.nonce,cookies.elab_invite))return page('Please reopen your invitation and try again.','',403);
-   let invite=await read('elab:invite:'+id);if(!invite){try{invite=JSON.parse(process.env.PARTNER_INVITATIONS||'{}')[id];}catch{}}
-   if(!invite||invite.revoked||invite.expires<=Date.now()||!['partner','teaser','admin'].includes(invite.role))return page('This invitation has expired or is invalid.','',410);
-   if(invite.role==='admin'&&!adminEmails.includes(invite.email))return page('Invalid administrator invitation.','',403);
-   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,package:invite.package||'midterm',active:true,activated:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
+   if(!/^[A-Za-z0-9_-]{43}$/.test(token)||!challenge||challenge.id!==id||challenge.expires<=Date.now()||!equal(challenge.nonce,cookies.elab_invite))return page('Please reopen your invitation and try again.','',403);
+   const invite=await invitation(id);
+   if(!validInvite(invite))return page('This invitation has expired or is invalid.','',410);
+   if(await redis('GET','elab:used:'+id))return page('This invitation has already been used. <a href="/login">Sign in with your email</a> to access your account.','',410);
+   if(url.pathname==='/redeem'){
+    try{
+     const verification=await sendCode(id,{id,nonce:challenge.nonce,email:invite.email},invite.email);
+     return page('A verification code has been sent to the invited email address. Enter it below to activate access.',codeForm(token,form.get('csrf'),verification));
+    }catch(error){
+     if(error.message==='Storage unavailable'||error.message==='Storage is not configured')throw error;
+     return page(escape(error.message),form.get('verification')?codeForm(token,form.get('csrf'),form.get('verification')):sendForm(token,form.get('csrf')),400);
+    }
+   }
+   const verification=form.get('verification')||'',code=(form.get('code')||'').trim();
+   const verified=await verifyCode(verification,code,challenge.nonce,id);
+   if(!verified||verified.email!==invite.email)return page('The code is incorrect, expired, or has too many attempts. Try again or request a new code.',codeForm(token,form.get('csrf'),verification),400);
+   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,package:invite.package||'midterm',active:true,activated:now,emailVerifiedAt:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
    if(!active(newGrant))return page('This access period has ended.','',410);
-   if(await redeem(id,newGrant,now,invite.expires)!==1)return page('This invitation has already been used. Please request a new link.','',410);
+   if(await redeem(id,newGrant,now,invite.expires)!==1)return page('This invitation has already been used. <a href="/login">Sign in with your email</a>.','',410);
    const tokenSession=pack({id:newGrant.id,expires:now+365*86400000},secret);
    return response('',303,{'Location':newGrant.role==='admin'?'/admin':'/','Set-Cookie':`elab_session=${tokenSession}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000`});
   }
