@@ -69,6 +69,27 @@
     "verticalGroup": "spatial"
   },
   {
+    "id": "founder-21",
+    "vertical": "Energy",
+    "institutions": [
+      "TenneT",
+      "RWTH Aachen"
+    ],
+    "chips": [
+      "Grid operations and offshore wind regulation",
+      "Adapted target-grid method for Germany's 2045 grid plan",
+      "Microsoft Azure AI certified"
+    ],
+    "line": "Building smarter control for home energy systems and their installers.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-21.jpeg",
+    "firstName": "Paola",
+    "verticalGroup": "climate"
+  },
+  {
     "id": "founder-27",
     "vertical": "Supply chains",
     "institutions": [
