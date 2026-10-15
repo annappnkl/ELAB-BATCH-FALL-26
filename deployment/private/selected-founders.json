@@ -41,7 +41,7 @@
     ],
     "photo": "portrait-06.jpeg",
     "firstName": "Eklavya",
-    "education": "BSc Physics · BSc Mathematics (ongoing)"
+    "education": "BSc Physics · BSc Mathematics"
   },
   {
     "id": "founder-24",
@@ -63,7 +63,7 @@
     ],
     "photo": "portrait-24.jpeg",
     "firstName": "Ahmed",
-    "education": "MSc Computational Science and Engineering (ongoing)"
+    "education": "MSc Computational Science and Engineering"
   },
   {
     "id": "founder-27",
@@ -85,7 +85,7 @@
     ],
     "photo": "portrait-27.jpeg",
     "firstName": "Simon",
-    "education": "MSc Information Systems (ongoing)"
+    "education": "MSc Information Systems"
   },
   {
     "id": "founder-32",
@@ -105,7 +105,7 @@
     ],
     "photo": "portrait-32.jpeg",
     "firstName": "Aditi",
-    "education": "MSc Communication and Electronics Engineering (ongoing)"
+    "education": "MSc Communication and Electronics Engineering"
   },
   {
     "id": "founder-02",
@@ -169,7 +169,7 @@
     ],
     "photo": "portrait-07.jpeg",
     "firstName": "Luis",
-    "education": "MSc Mechanical Engineering (ongoing)"
+    "education": "MSc Mechanical Engineering"
   },
   {
     "id": "founder-16",
@@ -255,7 +255,7 @@
     ],
     "photo": "portrait-25.jpeg",
     "firstName": "Youssef",
-    "education": "MSc Informatics (ongoing)"
+    "education": "MSc Informatics"
   },
   {
     "id": "founder-17",
@@ -297,7 +297,7 @@
     ],
     "photo": "portrait-04.jpeg",
     "firstName": "Gabriel",
-    "education": "Computer Engineering, bachelor’s studies (ongoing)"
+    "education": "Computer Engineering, bachelor’s studies"
   },
   {
     "id": "founder-09",
@@ -346,7 +346,7 @@
     "vertical": "Workplace AI",
     "institutions": [
       "TUM",
-      "PhD Informatics (ongoing)",
+      "PhD Informatics",
       "Oxford"
     ],
     "chips": [
@@ -441,6 +441,6 @@
     ],
     "photo": "portrait-13.jpeg",
     "firstName": "Lasse",
-    "education": "MSc Finance and Information Management (ongoing)"
+    "education": "MSc Finance and Information Management"
   }
 ]
