@@ -262,11 +262,12 @@
     "vertical": "Trade compliance",
     "institutions": [
       "Microsoft",
-      "Imperial College London"
+      "Imperial College London",
+      "EWOR Fellow",
+      "FR8 Cohort 2.s"
     ],
     "chips": [
       "Shipped Xbox Design Lab features",
-      "CTO of an agent-based simulation startup",
       "Co-founded an e-commerce brand, 600+ products"
     ],
     "line": "Building AI that classifies goods and proves origin for customs duties.",
