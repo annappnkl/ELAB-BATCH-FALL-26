@@ -254,3 +254,5 @@ ul { list-style: none; padding: 0; margin: 0; }
 @media(max-width:600px) { .stage-spotlight { padding:24px; } }
 
 .individual-founders .founder-first-name { margin:0; font-size:26px; font-weight:500; color:var(--ink); }
+
+.package-heading .package-inclusion { margin-top:12px; }
