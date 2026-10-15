@@ -249,7 +249,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 /* Make the Final partnership's stage presence visible before the perks. */
 .stage-spotlight { margin:0 0 24px; padding:28px 32px; border-radius:20px; background:var(--ink); color:white; }
 .stage-spotlight .stage-label { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.09em; color:#ded2f4; }
-.stage-spotlight h3 { margin:0 0 12px; font-size:clamp(26px,3vw,40px); font-weight:400; letter-spacing:-.035em; line-height:1.15; }
+.stage-spotlight h2 { margin:0 0 12px; font-size:clamp(26px,3vw,40px); font-weight:400; letter-spacing:-.035em; line-height:1.15; }
 .stage-spotlight p:last-child { margin:0; max-width:760px; font-size:17px; line-height:1.6; color:white; }
 @media(max-width:600px) { .stage-spotlight { padding:24px; } }
 
@@ -300,3 +300,5 @@ ul { list-style: none; padding: 0; margin: 0; }
 .workshop-access button { margin-top:16px; padding:14px 22px; border:0; border-radius:10px; background:var(--ink); color:white; font:inherit; cursor:pointer; }
 .workshop-access [role="alert"] { color:#a12334; }
 @media(max-width:700px) { .workshop-context-grid,.workshop-outcomes { grid-template-columns:1fr; } .workshop-section { margin-bottom:48px; } }
+
+.stage-spotlight .package-inclusion { color:#ded2f4; }
