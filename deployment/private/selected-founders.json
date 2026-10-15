@@ -18,7 +18,8 @@
       "final"
     ],
     "photo": "portrait-01.jpeg",
-    "firstName": "Jan"
+    "firstName": "Jan",
+    "education": "Master of Public Policy"
   },
   {
     "id": "founder-06",
@@ -60,7 +61,8 @@
       "final"
     ],
     "photo": "portrait-24.jpeg",
-    "firstName": "Ahmed"
+    "firstName": "Ahmed",
+    "education": "MSc Computational Science and Engineering (ongoing)"
   },
   {
     "id": "founder-27",
@@ -81,7 +83,8 @@
       "final"
     ],
     "photo": "portrait-27.jpeg",
-    "firstName": "Simon"
+    "firstName": "Simon",
+    "education": "MSc Information Systems (ongoing)"
   },
   {
     "id": "founder-32",
@@ -100,7 +103,8 @@
       "final"
     ],
     "photo": "portrait-32.jpeg",
-    "firstName": "Aditi"
+    "firstName": "Aditi",
+    "education": "MSc Communication and Electronics Engineering (ongoing)"
   },
   {
     "id": "founder-02",
@@ -122,7 +126,8 @@
       "final"
     ],
     "photo": "portrait-02.jpeg",
-    "firstName": "Lukas"
+    "firstName": "Lukas",
+    "education": "MSc Robotics, Cognition and Intelligence"
   },
   {
     "id": "founder-30",
@@ -141,7 +146,8 @@
       "final"
     ],
     "photo": "portrait-30.jpeg",
-    "firstName": "Stephan"
+    "firstName": "Stephan",
+    "education": "MSc Finance studies"
   },
   {
     "id": "founder-07",
@@ -161,7 +167,8 @@
       "final"
     ],
     "photo": "portrait-07.jpeg",
-    "firstName": "Luis"
+    "firstName": "Luis",
+    "education": "MSc Mechanical Engineering (ongoing)"
   },
   {
     "id": "founder-16",
@@ -184,7 +191,8 @@
       "final"
     ],
     "photo": "portrait-16.jpeg",
-    "firstName": "Greta"
+    "firstName": "Greta",
+    "education": "BA Economics and Management"
   },
   {
     "id": "founder-03",
@@ -196,8 +204,7 @@
     ],
     "chips": [
       "1.5 years automotive software and project lead",
-      "Thesis on fast rigid-body simulation",
-      "Robotics master's, ETH Zurich"
+      "Thesis on fast rigid-body simulation"
     ],
     "line": "Building factory robots that call a human for help when they fail.",
     "packages": [
@@ -205,7 +212,8 @@
       "final"
     ],
     "firstName": "Laura",
-    "photo": "portrait-03.jpeg"
+    "photo": "portrait-03.jpeg",
+    "education": "MSc Robotics, Systems and Control"
   },
   {
     "id": "founder-19",
@@ -225,7 +233,8 @@
       "final"
     ],
     "photo": "portrait-19.jpeg",
-    "firstName": "Bruno"
+    "firstName": "Bruno",
+    "education": "MSc Robotic Systems Engineering"
   },
   {
     "id": "founder-25",
@@ -244,7 +253,8 @@
       "final"
     ],
     "photo": "portrait-25.jpeg",
-    "firstName": "Youssef"
+    "firstName": "Youssef",
+    "education": "MSc Informatics (ongoing)"
   },
   {
     "id": "founder-17",
@@ -264,7 +274,8 @@
       "final"
     ],
     "photo": "portrait-17.jpeg",
-    "firstName": "Thomas"
+    "firstName": "Thomas",
+    "education": "MSc Computing, AI and Machine Learning"
   },
   {
     "id": "founder-04",
@@ -284,7 +295,8 @@
       "final"
     ],
     "photo": "portrait-04.jpeg",
-    "firstName": "Gabriel"
+    "firstName": "Gabriel",
+    "education": "Computer Engineering, bachelor’s studies (ongoing)"
   },
   {
     "id": "founder-09",
@@ -304,7 +316,8 @@
       "final"
     ],
     "photo": "portrait-09.jpeg",
-    "firstName": "Joong-Won"
+    "firstName": "Joong-Won",
+    "education": "BSc Computer Science"
   },
   {
     "id": "founder-05",
@@ -324,14 +337,15 @@
       "final"
     ],
     "photo": "portrait-05.jpeg",
-    "firstName": "Tommaso"
+    "firstName": "Tommaso",
+    "education": "Bachelor’s in Engineering of Computing Systems"
   },
   {
     "id": "founder-10",
     "vertical": "Workplace AI",
     "institutions": [
       "TUM",
-      "PhD",
+      "PhD Informatics (ongoing)",
       "Oxford"
     ],
     "chips": [
@@ -365,7 +379,8 @@
       "final"
     ],
     "photo": "portrait-11.jpeg",
-    "firstName": "Rilind"
+    "firstName": "Rilind",
+    "education": "MSc Computer Science"
   },
   {
     "id": "founder-12",
@@ -375,7 +390,6 @@
       "LMU"
     ],
     "chips": [
-      "LMU Elite Study Group Data Science",
       "European patent filing co-inventor",
       "5 years building production AI agents",
       "Founded an agentic AI consultancy"
@@ -386,7 +400,8 @@
       "final"
     ],
     "photo": "portrait-12.jpeg",
-    "firstName": "Eric"
+    "firstName": "Eric",
+    "education": "MSc Data Science studies, LMU Elite Study Group"
   },
   {
     "id": "founder-14",
@@ -403,7 +418,8 @@
       "final"
     ],
     "photo": "portrait-14.jpeg",
-    "firstName": "Vladyslav"
+    "firstName": "Vladyslav",
+    "education": "MSc Computer Science, AI specialization"
   },
   {
     "id": "founder-13",
@@ -423,6 +439,7 @@
       "final"
     ],
     "photo": "portrait-13.jpeg",
-    "firstName": "Lasse"
+    "firstName": "Lasse",
+    "education": "MSc Finance and Information Management (ongoing)"
   }
 ]
