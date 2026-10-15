@@ -326,9 +326,11 @@
     "id": "founder-12",
     "vertical": "Business software",
     "institutions": [
-      "SAP"
+      "SAP",
+      "LMU"
     ],
     "chips": [
+      "LMU Elite Study Group Data Science",
       "European patent filing co-inventor",
       "5 years building production AI agents",
       "Founded an agentic AI consultancy"
