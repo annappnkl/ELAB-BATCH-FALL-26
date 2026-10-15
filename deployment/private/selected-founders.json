@@ -499,5 +499,84 @@
     "firstName": "Lasse",
     "education": "MSc Finance and Information Management",
     "verticalGroup": "enterprise"
+  },
+  {
+    "id": "founder-28",
+    "vertical": "Food operations",
+    "institutions": [
+      "Deloitte",
+      "EPFL"
+    ],
+    "chips": [
+      "Data pipelines across 200+ audit engagements",
+      "RAG tool used by 1,000+ employees",
+      "Stand-up comedy to 8,000 people"
+    ],
+    "line": "Building ordering tools for large kitchens to stop overproducing.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Vinayak",
+    "verticalGroup": "supply",
+    "education": "MSc Computer Science"
+  },
+  {
+    "id": "founder-29",
+    "vertical": "Food tech",
+    "institutions": [
+      "TU Darmstadt"
+    ],
+    "chips": [
+      "1st place, Inria Medical Imaging Challenge",
+      "Clinical ML on multi-hospital data"
+    ],
+    "line": "Building dish-level forecasts that cut food waste in canteens.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Alankrit",
+    "verticalGroup": "supply",
+    "education": "MSc Computer Science, Data Science and Engineering"
+  },
+  {
+    "id": "founder-22",
+    "vertical": "Energy AI",
+    "institutions": [
+      "TUM",
+      "Knorr-Bremse",
+      "MAN Truck & Bus"
+    ],
+    "chips": [
+      "Founded an NGO running Erasmus+ projects",
+      "Winner, Foreign Office remembrance competition for German schools abroad"
+    ],
+    "line": "Building AI due diligence for wind and energy assets.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Ergun",
+    "verticalGroup": "climate"
+  },
+  {
+    "id": "founder-23",
+    "vertical": "Energy AI",
+    "institutions": [
+      "TUM"
+    ],
+    "chips": [
+      "AI agents and RAG engineering",
+      "Deep learning for image classification",
+      "Robotics and AI master's"
+    ],
+    "line": "Building AI agents that read and judge thousands of energy documents.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Bartu",
+    "verticalGroup": "climate"
   }
 ]
