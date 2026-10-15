@@ -201,11 +201,12 @@
     "institutions": [
       "ETH Zurich",
       "BMW",
+      "Disney Research",
       "Left BMW to found this company"
     ],
     "chips": [
-      "1.5 years automotive software and project lead",
-      "Thesis on fast rigid-body simulation"
+      "Software engineer and project lead at BMW",
+      "Master’s thesis on rigid-body simulation at Disney Research"
     ],
     "line": "Building factory robots that call a human for help when they fail.",
     "packages": [
