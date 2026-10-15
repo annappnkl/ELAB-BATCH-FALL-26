@@ -565,7 +565,8 @@
     ],
     "firstName": "Ergun",
     "verticalGroup": "climate",
-    "education": "Master’s in Engineering and Management"
+    "education": "Master’s in Engineering and Management",
+    "photo": "portrait-22.jpeg"
   },
   {
     "id": "founder-23",
@@ -584,7 +585,8 @@
       "final"
     ],
     "firstName": "Bartu",
-    "verticalGroup": "climate"
+    "verticalGroup": "climate",
+    "photo": "portrait-23.jpeg"
   },
   {
     "id": "founder-15",
@@ -623,7 +625,8 @@
       "final"
     ],
     "firstName": "Amol",
-    "verticalGroup": "climate"
+    "verticalGroup": "climate",
+    "photo": "portrait-18.jpeg"
   },
   {
     "id": "founder-31",
@@ -681,7 +684,8 @@
       "final"
     ],
     "firstName": "Khuzaima",
-    "verticalGroup": "climate"
+    "verticalGroup": "climate",
+    "photo": "portrait-20.jpeg"
   },
   {
     "id": "founder-26",
