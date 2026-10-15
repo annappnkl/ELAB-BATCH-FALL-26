@@ -504,13 +504,15 @@
     "id": "founder-28",
     "vertical": "Food operations",
     "institutions": [
-      "Deloitte",
-      "EPFL"
+      "TU Darmstadt",
+      "EPFL",
+      "Former senior executive, Deloitte"
     ],
     "chips": [
       "Data pipelines across 200+ audit engagements",
       "RAG tool used by 1,000+ employees",
-      "Stand-up comedy to 8,000 people"
+      "Chief of staff, EPFL Entrepreneur Club",
+      "Erasmus+ exchange scholar at EPFL"
     ],
     "line": "Building ordering tools for large kitchens to stop overproducing.",
     "packages": [
@@ -519,7 +521,7 @@
     ],
     "firstName": "Vinayak",
     "verticalGroup": "supply",
-    "education": "MSc Computer Science"
+    "education": "MSc Computer Science, Data Science and Engineering"
   },
   {
     "id": "founder-29",
@@ -528,8 +530,9 @@
       "TU Darmstadt"
     ],
     "chips": [
-      "1st place, Inria Medical Imaging Challenge",
-      "Clinical ML on multi-hospital data"
+      "1st place overall, Paris Research Hackathon (Inria)",
+      "Clinical ML research on multi-hospital data, EU TANGO project",
+      "Built reproducible clinical-data pipelines"
     ],
     "line": "Building dish-level forecasts that cut food waste in canteens.",
     "packages": [
@@ -549,8 +552,9 @@
       "MAN Truck & Bus"
     ],
     "chips": [
-      "Founded an NGO running Erasmus+ projects",
-      "Winner, Foreign Office remembrance competition for German schools abroad"
+      "Founded an NGO running Erasmus+ projects across 4 countries",
+      "Winner, ZfA remembrance competition for German schools abroad",
+      "Developed internal AI tools at Knorr-Bremse"
     ],
     "line": "Building AI due diligence for wind and energy assets.",
     "packages": [
@@ -558,7 +562,8 @@
       "final"
     ],
     "firstName": "Ergun",
-    "verticalGroup": "climate"
+    "verticalGroup": "climate",
+    "education": "Master’s in Engineering and Management"
   },
   {
     "id": "founder-23",
