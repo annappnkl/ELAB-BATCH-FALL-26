@@ -15,8 +15,8 @@ test('workshop password, isolated access, private portraits, and vertical filter
  const cookie=setCookie.split(';')[0];
  const page=await call('/workshop',cookie);assert.equal(page.status,200);assert.ok(page.headers.get('cache-control').includes('no-store'));
  const html=await page.text();assert.equal((html.match(/data-founder=/g)||[]).length,26);
- for(const text of ['customer discovery','Different starting points','Different strengths','The next validation step','/workshop?vertical=robotics#current-founders','/workshop/founder-assets/portrait-01.jpeg'])assert.ok(html.includes(text),text);
- for(const text of ['Venture Scout','Venture Champion','Partner updates','Manage access','Founder Dinner','€54,000','Past E-Lab highlights'])assert.ok(!html.includes(text),text);
+ for(const text of ['customer discovery','Different starting points','Different strengths','/workshop?vertical=robotics#current-founders','/workshop/founder-assets/portrait-01.jpeg'])assert.ok(html.includes(text),text);
+ for(const text of ['What the workshop should unlock','workshop-focus','Venture Scout','Venture Champion','Partner updates','Manage access','Founder Dinner','€54,000','Past E-Lab highlights'])assert.ok(!html.includes(text),text);
  const filtered=await(await call('/workshop?vertical=climate',cookie)).text();assert.equal((filtered.match(/data-founder=/g)||[]).length,4);
  assert.equal((await call('/workshop/founder-assets/portrait-01.jpeg',cookie)).headers.get('content-type'),'image/jpeg');
  assert.equal((await call('/workshop/founder-assets/not-a-profile.jpeg',cookie)).status,404);
