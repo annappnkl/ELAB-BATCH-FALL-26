@@ -589,26 +589,6 @@
     "photo": "portrait-23.jpeg"
   },
   {
-    "id": "founder-15",
-    "vertical": "Patent tech",
-    "institutions": [
-      "European Patent Office",
-      "TUM"
-    ],
-    "chips": [
-      "Published at IEEE",
-      "Research grant winner",
-      "Top placement, UNDP x Samsung climate AI hackathon"
-    ],
-    "line": "Building a way to spot which patents deserve an expert's time.",
-    "packages": [
-      "midterm",
-      "final"
-    ],
-    "firstName": "Emre",
-    "verticalGroup": "trade"
-  },
-  {
     "id": "founder-18",
     "vertical": "Climate analytics",
     "institutions": [
