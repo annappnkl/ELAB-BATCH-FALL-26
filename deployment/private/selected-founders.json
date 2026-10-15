@@ -680,9 +680,12 @@
       "Dassault Systèmes"
     ],
     "chips": [
-      "Generative AI for 3D material creation",
+      "Generative AI Engineer at Dassault Systèmes",
+      "AI research on control of generative models, TH Nürnberg",
+      "Selected for ELLIS Summer School in Machine Learning and Computer Vision",
       "2nd place, ZEISS track, HackXplore",
-      "Video campaigns for global brands"
+      "1st place, SCAD Film Challenge, 3,000+ entries",
+      "Selected for Berlinale Talents Durban"
     ],
     "line": "Building director-level control for AI image and video.",
     "packages": [
@@ -691,6 +694,7 @@
     ],
     "firstName": "Michael",
     "verticalGroup": "spatial",
-    "photo": "portrait-26.jpeg"
+    "photo": "portrait-26.jpeg",
+    "education": "BSc Computer Engineering"
   }
 ]
