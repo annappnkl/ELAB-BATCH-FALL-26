@@ -407,11 +407,15 @@
   {
     "id": "founder-14",
     "vertical": "AI research",
-    "institutions": [],
+    "institutions": [
+      "University of Freiburg",
+      "Former research scientist intern, Prior Labs"
+    ],
     "chips": [
       "Accepted at NeurIPS 2026, time-series foundation model",
       "Best paper nominee, AutoML 2026",
-      "Top zero-shot forecasting model on a public benchmark"
+      "Top zero-shot forecasting model on a public benchmark",
+      "DAAD scholarship"
     ],
     "line": "Building models that predict what an action will change, not just forecasts.",
     "packages": [
