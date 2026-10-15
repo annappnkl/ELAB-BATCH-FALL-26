@@ -521,7 +521,8 @@
     ],
     "firstName": "Vinayak",
     "verticalGroup": "supply",
-    "education": "MSc Computer Science, Data Science and Engineering"
+    "education": "MSc Computer Science, Data Science and Engineering",
+    "photo": "portrait-28.jpeg"
   },
   {
     "id": "founder-29",
@@ -541,7 +542,8 @@
     ],
     "firstName": "Alankrit",
     "verticalGroup": "supply",
-    "education": "MSc Computer Science, Data Science and Engineering"
+    "education": "MSc Computer Science, Data Science and Engineering",
+    "photo": "portrait-29.jpeg"
   },
   {
     "id": "founder-22",
