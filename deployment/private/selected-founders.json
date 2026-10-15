@@ -8,7 +8,7 @@
       "Left Extantia Capital to found"
     ],
     "chips": [
-      "3 years robotics-focused deep-tech VC",
+      "Former senior associate and robotics sector lead, Extantia Capital",
       "Led or co-led 8 deep-tech investments",
       "2nd place, NVIDIA Isaac Sim robotics hackathon"
     ],
@@ -114,12 +114,13 @@
       "TUM",
       "Fraunhofer",
       "German Aerospace Center",
-      "Former founding engineer, Zelos Digital Solutions"
+      "Former founder, Zelos Digital Solutions"
     ],
     "chips": [
       "Patent application, electrolyser monitoring",
-      "Robot picking system at 1,300 items per second",
-      "Published robotics research (IEEE)"
+      "Led development of robotic picking systems",
+      "Published research in robotics and reinforcement learning (IEEE)",
+      "Top 10, RoboHacks robotics hackathon hosted by Y Combinator"
     ],
     "line": "Building complete robot cells for industrial picking and kitting.",
     "packages": [
