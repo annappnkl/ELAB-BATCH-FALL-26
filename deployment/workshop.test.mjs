@@ -15,9 +15,9 @@ test('workshop password, isolated access, private portraits, and vertical filter
  const cookie=setCookie.split(';')[0];
  const page=await call('/workshop',cookie);assert.equal(page.status,200);assert.ok(page.headers.get('cache-control').includes('no-store'));
  const html=await page.text();
- for(const text of ['69.6%','21.7%','8.7%','Backgrounds by vertical','/workshop?vertical=robotics#current-founders'])assert.ok(html.includes(text),text);
+ for(const text of ['69.6%','21.7%','8.7%','Backgrounds by vertical'])assert.ok(html.includes(text),text);
  for(const text of ['data-founder=','portrait-','Extantia','Disney','Tenmin','3,000+','founder-first-name','Venture Scout','Venture Champion'])assert.ok(!html.includes(text),text);
- const filtered=await(await call('/workshop?vertical=climate',cookie)).text();assert.ok(!filtered.includes('workshop-background-mix'));assert.ok(filtered.includes('EXIST-Women scholarship'));assert.ok(!filtered.includes('NVIDIA robotics hackathon'));
+ const filtered=await(await call('/workshop?vertical=climate',cookie)).text();assert.ok(!filtered.includes('workshop-background-mix'));assert.ok(filtered.includes('EXIST-Women scholarship'));assert.ok(filtered.includes('NVIDIA robotics hackathon'));assert.ok(!filtered.includes('vertical-filter')); 
  assert.equal((await call('/workshop/founder-assets/portrait-01.jpeg',cookie)).status,404);
  assert.equal((await call('/workshop/founder-assets/not-a-profile.jpeg',cookie)).status,404);
  assert.equal((await call('/founder-assets/portrait-01.jpeg',cookie)).status,404);

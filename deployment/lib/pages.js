@@ -43,7 +43,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
    enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
-  const groups=verticals.filter(([id])=>!activeVertical||activeVertical[0]===id);
+  const groups=verticals;
   const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="workshop-subtext">Credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{
    const members=available.filter(f=>f.verticalGroup===id),counts=new Map();
    for(const f of members){const group=primaryBackgrounds[f.id];counts.set(group,(counts.get(group)||0)+1);}
