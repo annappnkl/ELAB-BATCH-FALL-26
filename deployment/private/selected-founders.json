@@ -73,12 +73,15 @@
     "vertical": "Energy",
     "institutions": [
       "TenneT",
-      "RWTH Aachen"
+      "RWTH Aachen",
+      "Microsoft",
+      "Vattenfall"
     ],
     "chips": [
+      "1st place, START SUMMIT x HACK",
+      "EXIST-Women scholar",
       "Grid operations and offshore wind regulation",
-      "Adapted target-grid method for Germany's 2045 grid plan",
-      "Microsoft Azure AI certified"
+      "Adapted target-grid method for Germany’s 2045 grid plan"
     ],
     "line": "Building smarter control for home energy systems and their installers.",
     "packages": [
@@ -87,7 +90,8 @@
     ],
     "photo": "portrait-21.jpeg",
     "firstName": "Paola",
-    "verticalGroup": "climate"
+    "verticalGroup": "climate",
+    "education": "BEng Renewable Energies Engineering"
   },
   {
     "id": "founder-27",
