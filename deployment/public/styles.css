@@ -302,3 +302,7 @@ ul { list-style: none; padding: 0; margin: 0; }
 @media(max-width:700px) { .workshop-context-grid,.workshop-outcomes { grid-template-columns:1fr; } .workshop-section { margin-bottom:48px; } }
 
 .stage-spotlight .package-inclusion { color:#ded2f4; }
+
+.workshop-stage-summary { margin-top:32px; }
+.workshop-stage-summary .batch-stat strong { font-size:clamp(30px,4vw,48px); }
+.workshop-stage-summary .small-copy { margin-top:14px; color:var(--muted); }
