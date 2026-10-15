@@ -1,10 +1,13 @@
 import {readFileSync} from 'node:fs';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {redis,read,write,grantKey,redeem} from './store.js';
-import {adminPage,isAdmin,adminEmails} from './admin.js';
+import {adminPage,isAdmin,isSuperAdmin,adminEmails,superAdminEmail} from './admin.js';
 import {batchPage,packages} from './pages.js';
 import {sendCode,verifyCode} from './email-auth.js';
 import {workshopGate} from './workshop.js';
+const internalInvitations=JSON.parse(readFileSync(new URL('../private/admin-invitations.json',import.meta.url),'utf8'));
+const fallbackInvitations=()=>{try{return {...internalInvitations,...JSON.parse(process.env.PARTNER_INVITATIONS||'{}')};}catch{return internalInvitations;}};
+const invitation=async id=>(await read('elab:invite:'+id))||fallbackInvitations()[id];
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sign=(value,secret)=>createHmac('sha256',secret).update(value).digest('base64url');
 const equal=(a,b)=>typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -80,13 +83,13 @@ export function createHandler(accessPage){return {async fetch(request){
   }
   if(url.pathname.startsWith('/admin')){
    if(!admin)return page('Sign in with your administrator email to continue.','<p><a href="/login">Sign in</a></p>',403);
-   if(url.pathname==='/admin')return response(adminPage(csrf),200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':headers['Content-Security-Policy']+`; script-src 'nonce-${csrf}'; connect-src 'self'`});
+   if(url.pathname==='/admin')return response(adminPage(csrf,isSuperAdmin(grant)),200,{'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':headers['Content-Security-Policy']+`; script-src 'nonce-${csrf}'; connect-src 'self'`});
    if(url.pathname.startsWith('/admin/api/')){
     const action=url.pathname.slice(11);
     if(action==='list' && request.method==='GET'){
-     const ids=await redis('SMEMBERS','elab:grants');const inviteIds=await redis('SMEMBERS','elab:invites');
+     const ids=await redis('SMEMBERS','elab:grants');const inviteIds=[...new Set([...(await redis('SMEMBERS','elab:invites')),...Object.keys(fallbackInvitations())])];
      const grants=await Promise.all(ids.map(id=>read(grantKey(id))));
-     const pending=await Promise.all(inviteIds.map(async id=>{const inv=await read('elab:invite:'+id);const used=await redis('GET','elab:used:'+id);return inv&&!used?{id,email:inv.email,role:inv.role,end:inv.expires,pending:true,active:!inv.revoked&&inv.expires>Date.now()}:null;}));
+     const pending=await Promise.all(inviteIds.map(async id=>{const inv=await invitation(id);const used=await redis('GET','elab:used:'+id);return inv&&!used?{id,email:inv.email,role:inv.role,end:inv.expires,pending:true,active:!inv.revoked&&inv.expires>Date.now()}:null;}));
      const updateIds=await redis('LRANGE','elab:updates',0,-1);const updates=await Promise.all(updateIds.map(id=>read('elab:update:'+id)));
      return json({people:[...grants,...pending].filter(Boolean),updates:updates.filter(Boolean)});
     }
@@ -98,20 +101,23 @@ export function createHandler(accessPage){return {async fetch(request){
     try {
      if(action==='invite'){
       const email=String(body.email||'').trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>254)throw Error('Enter a valid email.');
-      if(!['partner','teaser'].includes(body.role))throw Error('Select an access type.');
+      if(!['partner','teaser','admin'].includes(body.role))throw Error('Select an access type.');
       if(body.role==='partner' && body.signedPaid!=='on' && body.signedPaid!==true)throw Error('Confirm the contract is signed and payment received before granting partner access.');
-      if(adminEmails.includes(email))throw Error('Internal admins use their administrator invitations.');
+      if(body.role==='admin'&&!isSuperAdmin(grant))throw Error('Only the super admin can invite administrators.');
+      if(email===superAdminEmail)throw Error('Super admin access is protected.');
+      if(body.role!=='admin'&&adminEmails.includes(email))throw Error('Internal admins use their administrator invitations.');
       const partnerPackage=body.package||'midterm';if(body.role==='partner'&&!packages.includes(partnerPackage))throw Error('Select a partnership package.');
       const expires=endDate(body.inviteDate),end=body.role==='partner'?endDate(body.endDate):null;
       if(end && expires>end)throw Error('The invitation deadline must be before partnership access ends.');
       const token=randomBytes(32).toString('base64url'),id=hash(token);
       await write('elab:invite:'+id,{email,role:body.role,package:body.role==='partner'?partnerPackage:null,expires,end,createdBy:grant.email});await redis('SADD','elab:invites',id);
       const link=origin+'/invite?token='+token;
-      return json({link,message:`You’re invited to the TUM.ai E-Lab Fall 2026 ${body.role==='partner'?'partner preview':'teaser'}.\n\n${link}\n\nAccept by ${body.inviteDate}. Activate this link once by verifying your email. After activation, sign in anytime at ${origin}/login. ${end?'Your access lasts through '+body.endDate+'.':'Teaser access lasts one week from activation.'}\n\nPlease keep this personal invitation private.`});
+      return json({link,message:`You’re invited to the TUM.ai E-Lab Fall 2026 ${body.role==='admin'?'internal admin area':body.role==='partner'?'partner preview':'teaser'}.\n\n${link}\n\nAccept by ${body.inviteDate}. Activate this link once by verifying your email. After activation, sign in anytime at ${origin}/login. ${end?'Your access lasts through '+body.endDate+'.':body.role==='admin'?'Your internal admin access is ongoing.':'Teaser access lasts one week from activation.'}\n\nPlease keep this personal invitation private.`});
      }
      if(action==='revoke'){
-      const key=body.pending?'elab:invite:'+body.id:grantKey(body.id),record=await read(key);if(!record)throw Error('Access record not found.');
-      if(record.role==='admin')throw Error('Administrator access cannot be revoked here.');
+      const key=body.pending?'elab:invite:'+body.id:grantKey(body.id),record=(await read(key))||(body.pending?fallbackInvitations()[body.id]:null);if(!record)throw Error('Access record not found.');
+      if(record.email===superAdminEmail)throw Error('Super admin access is protected.');
+      if(record.role==='admin'&&!isSuperAdmin(grant))throw Error('Only the super admin can remove administrators.');
       if(body.pending)record.revoked=true;else record.active=false;await write(key,record);return json({ok:true});
      }
      if(action==='extend'){
@@ -134,8 +140,7 @@ export function createHandler(accessPage){return {async fetch(request){
    }
    return json({error:'Not found'},404);
   }
-  const invitation=async id=>{let invite=await read('elab:invite:'+id);if(!invite){try{invite=JSON.parse(process.env.PARTNER_INVITATIONS||'{}')[id];}catch{}}return invite;};
-  const validInvite=invite=>invite&&!invite.revoked&&invite.expires>Date.now()&&['partner','teaser','admin'].includes(invite.role)&&(invite.role!=='admin'||adminEmails.includes(invite.email))&&(invite.role!=='partner'||!invite.end||invite.end>Date.now());
+  const validInvite=invite=>invite&&!invite.revoked&&invite.expires>Date.now()&&['partner','teaser','admin'].includes(invite.role)&&(invite.role!=='admin'||isAdmin(invite))&&(invite.role!=='partner'||!invite.end||invite.end>Date.now());
   const sendForm=(token,challenge,verification='')=>`<form method="post" action="/redeem"><input type="hidden" name="token" value="${escape(token)}"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><button>${verification?'Send a new code':'Send verification code'}</button></form>`;
   const codeForm=(token,challenge,verification)=>`<form method="post" action="/verify"><input type="hidden" name="token" value="${escape(token)}"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><label>Email verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button>Verify email and open preview</button></form><p>Code expires in 10 minutes.</p>${sendForm(token,challenge,verification)}`;
   if(url.pathname==='/invite' && request.method==='GET'){
@@ -165,7 +170,7 @@ export function createHandler(accessPage){return {async fetch(request){
    const verification=form.get('verification')||'',code=(form.get('code')||'').trim();
    const verified=await verifyCode(verification,code,challenge.nonce,id);
    if(!verified||verified.email!==invite.email)return page('The code is incorrect, expired, or has too many attempts. Try again or request a new code.',codeForm(token,form.get('csrf'),verification),400);
-   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,package:invite.package||'midterm',active:true,activated:now,emailVerifiedAt:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
+   const now=Date.now(),newGrant={id:randomBytes(24).toString('hex'),email:invite.email,role:invite.role,createdBy:invite.createdBy||null,package:invite.package||'midterm',active:true,activated:now,emailVerifiedAt:now,end:invite.role==='teaser'?now+7*86400000:invite.role==='admin'?null:invite.end};
    if(!active(newGrant))return page('This access period has ended.','',410);
    if(await redeem(id,newGrant,now,invite.expires)!==1)return page('This invitation has already been used. <a href="/login">Sign in with your email</a>.','',410);
    const tokenSession=pack({id:newGrant.id,expires:now+365*86400000},secret);
