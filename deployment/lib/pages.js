@@ -27,9 +27,28 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  const foundersSection=partner?`<section class="selected-founders" id="current-founders" aria-labelledby="current-heading"><h2 id="current-heading">Meet the founders · FALL 2026</h2>${activeVertical?`<p class="founder-filter-summary">${esc(activeVertical[1])} · ${selected.length} ${selected.length===1?'founder':'founders'} <a href="${esc(filterURL(''))}">Show all founders</a></p>`:''}${profiles}</section>`:`<section class="selected-founders" id="past-founders" aria-labelledby="selected-heading"><h2 id="selected-heading">Founders from past batches</h2>${alumni}</section>`;
  const pastHighlights=partner?`<section class="past-highlights" aria-label="Past E-Lab highlights"><details><summary>Past E-Lab highlights</summary>${alumni}</details></section>`:'';
  if(workshop){
-  const backgrounds={robotics:'Robotics, software engineering, simulation, robot learning, and industrial automation.',trade:'Economics, investment, finance, software engineering, and trade operations.',climate:'Energy engineering, grid operations, geospatial analysis, satellite data, AI, and industrial workflows.',spatial:'Computer vision, 3D modelling, high-performance computing, generative AI, and creative production.',supply:'Software engineering, data science, enterprise operations, logistics, and forecasting.',finance:'Software engineering, product management, payments, and digital assets.',hardware:'Electronics, embedded systems, industrial hardware, and space systems.',enterprise:'AI and machine learning, software platforms, multi-agent research, knowledge systems, and business processes.'};
+  const primaryBackgrounds={
+   'founder-01':'commercial / investment','founder-02':'engineering','founder-03':'engineering','founder-04':'engineering','founder-05':'research',
+   'founder-06':'engineering','founder-07':'engineering','founder-09':'engineering','founder-10':'research','founder-11':'research','founder-12':'engineering','founder-13':'engineering','founder-14':'research',
+   'founder-16':'commercial / investment','founder-17':'product','founder-18':'engineering','founder-19':'engineering','founder-20':'research','founder-21':'engineering','founder-22':'commercial / operations','founder-23':'engineering',
+   'founder-24':'engineering','founder-25':'research','founder-26':'creative / product','founder-27':'engineering','founder-28':'commercial / operations','founder-29':'research','founder-30':'commercial / investment','founder-31':'product','founder-32':'engineering','founder-33':'engineering'
+  };
+  const signals={
+   robotics:['Oxford','ETH Zurich','TUM','BMW','Fraunhofer','German Aerospace Center','Deep-tech VC experience','2nd place, NVIDIA robotics hackathon'],
+   trade:['Oxford','Microsoft','Imperial College London','BNP Paribas','EWOR fellowship','FR8 residency','Relativity Collective Cohort 0','Oxford Seed Fund'],
+   climate:['TUM','RWTH Aachen','Siemens','TenneT','Vattenfall','Microsoft','EXIST-Women scholarship','Climate Week NYC hackathon win'],
+   spatial:['TUM','Bosch','CARIAD (Volkswagen)','Dassault Systèmes','ELLIS summer school selection','ICLR research','Berlinale Talents selection','SCAD film challenge win'],
+   supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
+   finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
+   hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
+   enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
+  };
   const groups=verticals.filter(([id])=>!activeVertical||activeVertical[0]===id);
-  const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><div class="workshop-context-grid">${groups.map(([id,label])=>`<article><h3>${label}</h3><p>${backgrounds[id]}</p></article>`).join('')}</div></section>`;
+  const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="small-copy">Primary background mix across the 31 shared profiles; credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{
+   const members=available.filter(f=>f.verticalGroup===id),counts=new Map();
+   for(const f of members){const group=primaryBackgrounds[f.id];counts.set(group,(counts.get(group)||0)+1);}
+   return `<article class="workshop-background-card"><h3>${label}</h3><p class="workshop-background-count">${members.length} founders</p><ul class="tags workshop-background-mix" aria-label="Primary background mix">${[...counts].map(([label,count])=>`<li class="credential">${count} ${esc(label)}</li>`).join('')}</ul><h4>Institutions &amp; experience</h4><ul class="tags" aria-label="Pooled institutions and experience">${signals[id].map(signal=>`<li class="name-drop">${esc(signal)}</li>`).join('')}</ul></article>`;
+  }).join('')}</div></section>`;
   return workshopPage(verticalChips.replaceAll('founder profiles','founders'),overview);
  }
  const sections=`${foundersSection}${partner?pitch(access):pitch('midterm')+pitch('final')}${pastHighlights}`;
