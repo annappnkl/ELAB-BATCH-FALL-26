@@ -53,7 +53,15 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  }
  const sections=`${foundersSection}${partner?pitch(access):pitch('midterm')+pitch('final')}${pastHighlights}`;
  const verticalInvite=partner?'':`<div class="vertical-partner-invite"><h3>Meet the 38 founders</h3><p>Get an early view, a jury seat, and a private dinner with your picks.</p><a class="package-cta" href="mailto:venture@tum-ai.com?cc=anna.papanakli%40tum-ai.com%2Cluisa.baumann%40tum-ai.com&amp;subject=E-Lab%20partnership">Become a partner <span aria-hidden="true">↗</span></a></div>`;
- const groupedBase=base.replace(/<ul class="stats vertical-stats"[\s\S]*?<\/ul>/,verticalChips).replace(/<li class="founder-card"><h2 class="card-vertical">([^<]+)<\/h2>/g,(match,label)=>{const group=verticals.find(([,name])=>name===label);return group?match.replace('<li class="founder-card">',`<li class="founder-card" id="vertical-${group[0]}">`):match;});
+ const highlights=JSON.parse(readFileSync(new URL('../private/vertical-highlights.json',import.meta.url),'utf8'));
+ const pooledCards=Object.entries(highlights).map(([id,items])=>{
+  const label=verticals.find(([key])=>key===id)[1],members=founders.filter(f=>f.verticalGroup===id);
+  const credentials=items.filter(item=>members.some(f=>f.id===item.founder&&f.chips.includes(item.credential))).map(item=>item.credential);
+  const institutions=[...new Set(members.flatMap(f=>f.institutions))].slice(0,8);
+  return `<li class="founder-card" id="vertical-${id}"><h2 class="card-vertical">${esc(label)}</h2><ul class="tags">${credentials.map(chip=>`<li class="credential">${esc(chip)}</li>`).join('')}</ul><ul class="names">${institutions.map(name=>`<li class="name-drop">${esc(name)}</li>`).join('')}</ul></li>`;
+ }).join('');
+ const currentBase=base.replace(/<ul class="founder-grid" aria-label="Credentials by vertical">[\s\S]*?<\/ul><\/li><\/ul>/,`<ul class="founder-grid" aria-label="Credentials by vertical">${pooledCards}</ul>`);
+ const groupedBase=currentBase.replace(/<ul class="stats vertical-stats"[\s\S]*?<\/ul>/,verticalChips).replace(/<li class="founder-card"><h2 class="card-vertical">([^<]+)<\/h2>/g,(match,label)=>{const group=verticals.find(([,name])=>name===label);return group?match.replace('<li class="founder-card">',`<li class="founder-card" id="vertical-${group[0]}">`):match;});
  const partnerBase=partner?groupedBase.replace(/<ul class="stages"[\s\S]*?<\/ul>/,stageSummary).replace(/<section class="founders"[\s\S]*?<\/section>/,''):groupedBase;
  const withInvite=partnerBase.replace(/(<section class="founders"[\s\S]*?)(\s*<\/section>)/,(_,content,close)=>content+verticalInvite+close);
  return withInvite.replace('<!-- PARTNER_SECTIONS -->',sections).replace(/^[ \t]+$/gm,'');

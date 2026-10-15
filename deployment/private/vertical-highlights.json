@@ -1,0 +1,270 @@
+{
+  "enterprise": [
+    {
+      "founder": "founder-09",
+      "credential": "Former CTO of Tenmin"
+    },
+    {
+      "founder": "founder-09",
+      "credential": "Tenmin: 300k users, 400k+ installations"
+    },
+    {
+      "founder": "founder-14",
+      "credential": "Accepted at NeurIPS 2026, time-series foundation model"
+    },
+    {
+      "founder": "founder-14",
+      "credential": "Best paper nominee, AutoML 2026"
+    },
+    {
+      "founder": "founder-12",
+      "credential": "Co-inventor, European patent filing on EV battery degradation"
+    },
+    {
+      "founder": "founder-13",
+      "credential": "Open-source SAP cloud tooling maintainer, 120k+ installs"
+    },
+    {
+      "founder": "founder-10",
+      "credential": "PhD research on strategic multi-agent AI"
+    },
+    {
+      "founder": "founder-07",
+      "credential": "1st place, EHL Paris Research Hackathon"
+    }
+  ],
+  "robotics": [
+    {
+      "founder": "founder-01",
+      "credential": "Led or co-led 8 deep-tech investments"
+    },
+    {
+      "founder": "founder-01",
+      "credential": "2nd place, NVIDIA Isaac Sim robotics hackathon"
+    },
+    {
+      "founder": "founder-02",
+      "credential": "Former founder, Zelos Digital Solutions"
+    },
+    {
+      "founder": "founder-02",
+      "credential": "Patent application, electrolyser monitoring"
+    },
+    {
+      "founder": "founder-02",
+      "credential": "Top 10, RoboHacks robotics hackathon hosted by Y Combinator"
+    },
+    {
+      "founder": "founder-03",
+      "credential": "Left BMW to found"
+    },
+    {
+      "founder": "founder-05",
+      "credential": "Accepted at EMNLP 2026 Findings"
+    },
+    {
+      "founder": "founder-04",
+      "credential": "Led 5 engineers on robot localization"
+    }
+  ],
+  "climate": [
+    {
+      "founder": "founder-21",
+      "credential": "1st place, START SUMMIT x HACK"
+    },
+    {
+      "founder": "founder-21",
+      "credential": "EXIST-Women scholar"
+    },
+    {
+      "founder": "founder-21",
+      "credential": "Adapted target-grid method for Germany’s 2045 grid plan"
+    },
+    {
+      "founder": "founder-19",
+      "credential": "1st place, AI x City Climate Action Hackathon, Climate Week NYC"
+    },
+    {
+      "founder": "founder-19",
+      "credential": "National prize, 5G start-up competition"
+    },
+    {
+      "founder": "founder-20",
+      "credential": "3+ years satellite imagery data science"
+    },
+    {
+      "founder": "founder-22",
+      "credential": "Founded an NGO running Erasmus+ projects across 4 countries"
+    },
+    {
+      "founder": "founder-23",
+      "credential": "AI agents and RAG engineering"
+    }
+  ],
+  "trade": [
+    {
+      "founder": "founder-17",
+      "credential": "EWOR Fellow"
+    },
+    {
+      "founder": "founder-17",
+      "credential": "FR8 Cohort 2.s"
+    },
+    {
+      "founder": "founder-16",
+      "credential": "Relativity Collective Cohort 0"
+    },
+    {
+      "founder": "founder-16",
+      "credential": "President, Oxford Founders Society"
+    },
+    {
+      "founder": "founder-16",
+      "credential": "Investor, Oxford Seed Fund"
+    },
+    {
+      "founder": "founder-16",
+      "credential": "Winner, agentic track at ETH Oxford"
+    },
+    {
+      "founder": "founder-16",
+      "credential": "Raised £60K to fund her Oxford degree"
+    },
+    {
+      "founder": "founder-17",
+      "credential": "Co-founded an e-commerce brand, 600+ products"
+    }
+  ],
+  "spatial": [
+    {
+      "founder": "founder-24",
+      "credential": "9+ years in AI performance and HPC"
+    },
+    {
+      "founder": "founder-24",
+      "credential": "28x CUDA speedup over OpenMP"
+    },
+    {
+      "founder": "founder-25",
+      "credential": "First-author paper at ICLR 2026"
+    },
+    {
+      "founder": "founder-25",
+      "credential": "Paper at WACV 2025"
+    },
+    {
+      "founder": "founder-26",
+      "credential": "Generative AI Engineer at Dassault Systèmes"
+    },
+    {
+      "founder": "founder-26",
+      "credential": "Selected for ELLIS Summer School in Machine Learning and Computer Vision"
+    },
+    {
+      "founder": "founder-26",
+      "credential": "1st place, SCAD Film Challenge, 3,000+ entries"
+    },
+    {
+      "founder": "founder-26",
+      "credential": "Selected for Berlinale Talents Durban"
+    }
+  ],
+  "supply": [
+    {
+      "founder": "founder-27",
+      "credential": "Former founding engineer, Arctis AI"
+    },
+    {
+      "founder": "founder-27",
+      "credential": "Taught software engineering to 1,000+ students a year"
+    },
+    {
+      "founder": "founder-28",
+      "credential": "Data pipelines across 200+ audit engagements"
+    },
+    {
+      "founder": "founder-28",
+      "credential": "RAG tool used by 1,000+ employees"
+    },
+    {
+      "founder": "founder-28",
+      "credential": "Chief of staff, EPFL Entrepreneur Club"
+    },
+    {
+      "founder": "founder-29",
+      "credential": "1st place overall, Paris Research Hackathon (Inria)"
+    },
+    {
+      "founder": "founder-29",
+      "credential": "Clinical ML research on multi-hospital data, EU TANGO project"
+    }
+  ],
+  "finance": [
+    {
+      "founder": "founder-30",
+      "credential": "M&A valuation and fairness-opinion work"
+    },
+    {
+      "founder": "founder-30",
+      "credential": "Co-founded a supply-chain transparency startup"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "Product Manager at Ledger, payments and digital assets"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "5+ years in core technology"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "Stripe Community Builder"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "1st place, Global Hermes AI Hackathon"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "Winner, AI Paris Hack 2025"
+    },
+    {
+      "founder": "founder-31",
+      "credential": "HEC Paris Excellence Scholarship"
+    }
+  ],
+  "hardware": [
+    {
+      "founder": "founder-32",
+      "credential": "UnternehmerTUM XPLORE"
+    },
+    {
+      "founder": "founder-32",
+      "credential": "Published research in 5G security (IEEE)"
+    },
+    {
+      "founder": "founder-32",
+      "credential": "Winner, START Sprint Hackathon"
+    },
+    {
+      "founder": "founder-32",
+      "credential": "DAAD WISE scholar"
+    },
+    {
+      "founder": "founder-32",
+      "credential": "Secured a prototyping grant"
+    },
+    {
+      "founder": "founder-33",
+      "credential": "Zero-gravity propellant level sensor R&D"
+    },
+    {
+      "founder": "founder-33",
+      "credential": "Electronics for in-space manufacturing hardware"
+    },
+    {
+      "founder": "founder-33",
+      "credential": "Avionics and rocket engine electronics"
+    }
+  ]
+}

@@ -47,6 +47,8 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  };
  try{
  const publicHTML=await(await call('/')).text();assert.ok(publicHTML.includes('38 founders'));assert.ok(publicHTML.includes('founder-card'));assert.ok(!publicHTML.includes('class="founder-portrait"'));assert.ok(publicHTML.includes('Meet the 38 founders'));assert.ok(publicHTML.includes('Become a Venture Scout'));assert.ok(!publicHTML.includes('available here from 18 November'));
+ for(const text of ['EWOR Fellow','Relativity Collective Cohort 0','Former CTO of Tenmin','Selected for ELLIS','Stripe Community Builder'])assert.ok(publicHTML.includes(text),text);
+ for(const text of ['€7.8bn','Allianz','European Patent Office','Anthropic hackathon winner','CERN'])assert.ok(!publicHTML.includes(text),text);
  const adminCookie=await enter(adminToken),partnerCookie=await enter(partnerToken);
  assert.equal((await call('/invite?token='+partnerToken)).status,410);
  assert.equal((await call('/admin',partnerCookie)).status,403);
