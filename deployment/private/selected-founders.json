@@ -617,7 +617,12 @@
       "Stripe"
     ],
     "chips": [
-      "Payments and stablecoin product management"
+      "Product Manager at Ledger, payments and digital assets",
+      "5+ years in core technology",
+      "Stripe Community Builder",
+      "1st place, Global Hermes AI Hackathon",
+      "Winner, AI Paris Hack 2025",
+      "HEC Paris Excellence Scholarship"
     ],
     "line": "Building payments for the age of autonomous AI agents.",
     "packages": [
@@ -626,7 +631,8 @@
     ],
     "photo": "portrait-31.jpeg",
     "firstName": "Abhinav",
-    "verticalGroup": "finance"
+    "verticalGroup": "finance",
+    "education": "BTech Software Engineering"
   },
   {
     "id": "founder-33",
