@@ -7,7 +7,12 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  const base=readFileSync(new URL('../private/batch.html',import.meta.url),'utf8');
  const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
  const allowed=event=>partner&&(workshop||access===event);
- const cta=event=>`<a class="package-cta" href="mailto:anna.papanakli@tum-ai.com?subject=${encodeURIComponent('E-Lab '+event+' partnership')}">Become a ${event==='midterm'?'Venture Scout':'Venture Champion'} <span aria-hidden="true">↗</span></a>`;
+ const contactURL=(event='')=>'mailto:venture@tum-ai.com?'+[
+  ['cc','luisa.baumann@tum-ai.com,anna.papanakli@tum-ai.com,sahar.shokri@tum-ai.com'],
+  ['subject',`E-Lab ${event?event[0].toUpperCase()+event.slice(1)+' ':''}partnership interest`],
+  ['body',"Hey, I'm interested in this partnership."]
+ ].map(([key,value])=>key+'='+encodeURIComponent(value)).join('&');
+ const cta=event=>`<a class="package-cta" href="${esc(contactURL(event))}">Become a ${event==='midterm'?'Venture Scout':'Venture Champion'} <span aria-hidden="true">↗</span></a>`;
  const available=founders.filter(f=>f.packages?.some(allowed));
  const countChip=count=>`<span class="filter-count" aria-label="${count} founder profiles">${count}</span>`;
  const activeVertical=partner?verticals.find(([id])=>id===vertical):null;
@@ -52,7 +57,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
   return workshopPage(verticalChips.replaceAll('founder profiles','founders'),overview);
  }
  const sections=`${foundersSection}${partner?pitch(access):pitch('midterm')+pitch('final')}${pastHighlights}`;
- const verticalInvite=partner?'':`<div class="vertical-partner-invite"><h3>Meet the 38 founders</h3><p>Get an early view, a jury seat, and a private dinner with your picks.</p><a class="package-cta" href="mailto:venture@tum-ai.com?cc=anna.papanakli%40tum-ai.com%2Cluisa.baumann%40tum-ai.com&amp;subject=E-Lab%20partnership">Become a partner <span aria-hidden="true">↗</span></a></div>`;
+ const verticalInvite=partner?'':`<div class="vertical-partner-invite"><h3>Meet the 38 founders</h3><p>Get an early view, a jury seat, and a private dinner with your picks.</p><a class="package-cta" href="${esc(contactURL())}">Become a partner <span aria-hidden="true">↗</span></a></div>`;
  const highlights=JSON.parse(readFileSync(new URL('../private/vertical-highlights.json',import.meta.url),'utf8'));
  const pooledCards=Object.entries(highlights).map(([id,items])=>{
   const label=verticals.find(([key])=>key===id)[1],members=founders.filter(f=>f.verticalGroup===id);
