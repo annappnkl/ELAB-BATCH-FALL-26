@@ -210,24 +210,6 @@
     "photo": "portrait-25.jpeg"
   },
   {
-    "id": "founder-08",
-    "vertical": "Enterprise AI",
-    "institutions": [
-      "Allianz",
-      "TUM"
-    ],
-    "chips": [
-      "1st place, Anthropic x TUM.ai Hackathon",
-      "Supported AI coding rollout to 13,000+ employees",
-      "Student ambassador, ethical AI user group"
-    ],
-    "line": "Building ways for AI agents to share knowledge without breaking access rules.",
-    "packages": [
-      "midterm",
-      "final"
-    ]
-  },
-  {
     "id": "founder-17",
     "vertical": "Trade compliance",
     "institutions": [
