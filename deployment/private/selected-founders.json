@@ -4,11 +4,10 @@
     "vertical": "Robotics",
     "institutions": [
       "Oxford",
-      "KPMG",
-      "Left Extantia Capital to found"
+      "KPMG"
     ],
     "chips": [
-      "Former senior associate and robotics sector lead, Extantia Capital",
+      "Left Extantia Capital to found",
       "Led or co-led 8 deep-tech investments",
       "2nd place, NVIDIA Isaac Sim robotics hackathon"
     ],
@@ -99,10 +98,10 @@
     "institutions": [
       "TUM",
       "Amazon Web Services",
-      "Snowflake",
-      "Former founding engineer, Arctis AI"
+      "Snowflake"
     ],
     "chips": [
+      "Former founding engineer, Arctis AI",
       "Taught software engineering to 1,000+ students a year",
       "Graph RAG research"
     ],
@@ -120,10 +119,10 @@
     "id": "founder-32",
     "vertical": "Industrial hardware",
     "institutions": [
-      "TUM",
-      "UnternehmerTUM XPLORE"
+      "TUM"
     ],
     "chips": [
+      "UnternehmerTUM XPLORE",
       "Published research in 5G security (IEEE)",
       "Best pitch award at a KPMG event",
       "Winner, START Sprint Hackathon",
@@ -146,10 +145,10 @@
     "institutions": [
       "TUM",
       "Fraunhofer",
-      "German Aerospace Center",
-      "Former founder, Zelos Digital Solutions"
+      "German Aerospace Center"
     ],
     "chips": [
+      "Former founder, Zelos Digital Solutions",
       "Patent application, electrolyser monitoring",
       "Led development of robotic picking systems",
       "Published research in robotics and reinforcement learning (IEEE)",
@@ -239,11 +238,10 @@
     "institutions": [
       "ETH Zurich",
       "BMW",
-      "Disney Research",
-      "Left BMW to found this company"
+      "Disney Research"
     ],
     "chips": [
-      "Software engineer and project lead at BMW",
+      "Left BMW to found",
       "Master’s thesis on rigid-body simulation at Disney Research"
     ],
     "line": "Building factory robots that call a human for help when they fail.",
@@ -304,11 +302,11 @@
     "vertical": "Trade compliance",
     "institutions": [
       "Microsoft",
-      "Imperial College London",
-      "EWOR Fellow",
-      "FR8 Cohort 2.s"
+      "Imperial College London"
     ],
     "chips": [
+      "EWOR Fellow",
+      "FR8 Cohort 2.s",
       "Shipped Xbox Design Lab features",
       "Co-founded an e-commerce brand, 600+ products"
     ],
@@ -326,10 +324,10 @@
     "id": "founder-04",
     "vertical": "Humanoid robots",
     "institutions": [
-      "Politecnico di Milano",
-      "Former vice president, AEA Polimi"
+      "Politecnico di Milano"
     ],
     "chips": [
+      "Former vice president, AEA Polimi",
       "Reinforcement and imitation learning for legged robots",
       "Led 5 engineers on robot localization",
       "Drone contest runner-up"
@@ -348,10 +346,10 @@
     "id": "founder-09",
     "vertical": "AI agents",
     "institutions": [
-      "TUM",
-      "Former CTO of Tenmin"
+      "TUM"
     ],
     "chips": [
+      "Former CTO of Tenmin",
       "2nd place, Agentic Payments Hackathon at Y Combinator",
       "Won the TUM.ai E-Lab final pitch",
       "Tenmin: 300k users, 400k+ installations"
@@ -393,7 +391,6 @@
     "vertical": "Workplace AI",
     "institutions": [
       "TUM",
-      "PhD Informatics",
       "Oxford"
     ],
     "chips": [
@@ -407,7 +404,8 @@
     ],
     "photo": "portrait-10.jpeg",
     "firstName": "Kassian",
-    "verticalGroup": "enterprise"
+    "verticalGroup": "enterprise",
+    "education": "PhD Informatics"
   },
   {
     "id": "founder-11",
@@ -458,10 +456,10 @@
     "id": "founder-14",
     "vertical": "AI research",
     "institutions": [
-      "University of Freiburg",
-      "Former research scientist intern, Prior Labs"
+      "University of Freiburg"
     ],
     "chips": [
+      "Former research scientist intern, Prior Labs",
       "Accepted at NeurIPS 2026, time-series foundation model",
       "Best paper nominee, AutoML 2026",
       "Top zero-shot forecasting model on a public benchmark",
@@ -505,10 +503,10 @@
     "vertical": "Food operations",
     "institutions": [
       "TU Darmstadt",
-      "EPFL",
-      "Former senior executive, Deloitte"
+      "EPFL"
     ],
     "chips": [
+      "Former senior executive, Deloitte",
       "Data pipelines across 200+ audit engagements",
       "RAG tool used by 1,000+ employees",
       "Chief of staff, EPFL Entrepreneur Club",
