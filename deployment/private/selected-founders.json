@@ -4,7 +4,8 @@
     "vertical": "Robotics",
     "institutions": [
       "Oxford",
-      "KPMG"
+      "KPMG",
+      "Left Extantia Capital to found this company"
     ],
     "chips": [
       "3 years robotics-focused deep-tech VC",
@@ -67,10 +68,10 @@
     "institutions": [
       "TUM",
       "Amazon Web Services",
-      "Snowflake"
+      "Snowflake",
+      "Former founding engineer, Arctis AI"
     ],
     "chips": [
-      "Founding engineer building AI agents",
       "Taught software engineering to 1,000+ students a year",
       "Graph RAG research"
     ],
@@ -107,7 +108,8 @@
     "institutions": [
       "TUM",
       "Fraunhofer",
-      "German Aerospace Center"
+      "German Aerospace Center",
+      "Left job to found this company"
     ],
     "chips": [
       "Patent application, electrolyser monitoring",
@@ -183,6 +185,27 @@
     ],
     "photo": "portrait-16.jpeg",
     "firstName": "Greta"
+  },
+  {
+    "id": "founder-03",
+    "vertical": "Physical AI",
+    "institutions": [
+      "ETH Zurich",
+      "BMW",
+      "Left BMW to found this company"
+    ],
+    "chips": [
+      "1.5 years automotive software and project lead",
+      "Thesis on fast rigid-body simulation",
+      "Robotics master's, ETH Zurich"
+    ],
+    "line": "Building factory robots that call a human for help when they fail.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Laura",
+    "photo": "portrait-03.jpeg"
   },
   {
     "id": "founder-19",

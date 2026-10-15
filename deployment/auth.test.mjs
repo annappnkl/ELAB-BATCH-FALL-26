@@ -76,7 +76,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(!midtermHTML.includes('Founders from past batches'));
  assert.ok(midtermHTML.includes('<details><summary>Past E-Lab highlights</summary>'));
  assert.ok(leadHTML.includes('Founders from past batches'));
- assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,20);
+ assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,21);
  assert.ok(midtermHTML.includes('id="midterm"'));
  assert.ok(!midtermHTML.includes('id="final"'));
  assert.ok(!midtermHTML.includes('Venture Champion'));
@@ -90,7 +90,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const finalInvite=await(await api('invite',{email:'final@example.test',role:'partner',package:'final',signedPaid:true,endDate:'2099-02-01',inviteDate:'2099-01-01'})).json();
  const finalCookie=await enter(new URL(finalInvite.link).searchParams.get('token'));
  const finalHTML=await(await call('/',finalCookie)).text();assert.ok(finalHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));assert.ok(!finalHTML.includes('available here from 18 November'));
- assert.equal((finalHTML.match(/data-founder=/g)||[]).length,20);
+ assert.equal((finalHTML.match(/data-founder=/g)||[]).length,21);
  assert.ok(finalHTML.includes('id="final"'));
  assert.ok(!finalHTML.includes('id="midterm"'));
  assert.ok(!finalHTML.includes('Venture Scout'));
