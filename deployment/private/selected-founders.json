@@ -16,7 +16,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-01.jpeg"
+    "photo": "portrait-01.jpeg",
+    "firstName": "Jan"
   },
   {
     "id": "founder-06",
@@ -36,7 +37,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-06.jpeg"
+    "photo": "portrait-06.jpeg",
+    "firstName": "Eklavya"
   },
   {
     "id": "founder-24",
@@ -56,7 +58,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-24.jpeg"
+    "photo": "portrait-24.jpeg",
+    "firstName": "Ahmed"
   },
   {
     "id": "founder-27",
@@ -76,7 +79,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-27.jpeg"
+    "photo": "portrait-27.jpeg",
+    "firstName": "Simon"
   },
   {
     "id": "founder-32",
@@ -94,7 +98,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-32.jpeg"
+    "photo": "portrait-32.jpeg",
+    "firstName": "Aditi"
   },
   {
     "id": "founder-02",
@@ -114,7 +119,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-02.jpeg"
+    "photo": "portrait-02.jpeg",
+    "firstName": "Lukas"
   },
   {
     "id": "founder-30",
@@ -132,7 +138,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-30.jpeg"
+    "photo": "portrait-30.jpeg",
+    "firstName": "Stephan"
   },
   {
     "id": "founder-07",
@@ -151,7 +158,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-07.jpeg"
+    "photo": "portrait-07.jpeg",
+    "firstName": "Luis"
   },
   {
     "id": "founder-16",
@@ -173,7 +181,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-16.jpeg"
+    "photo": "portrait-16.jpeg",
+    "firstName": "Greta"
   },
   {
     "id": "founder-19",
@@ -192,7 +201,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-19.jpeg"
+    "photo": "portrait-19.jpeg",
+    "firstName": "Bruno"
   },
   {
     "id": "founder-25",
@@ -210,7 +220,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-25.jpeg"
+    "photo": "portrait-25.jpeg",
+    "firstName": "Youssef"
   },
   {
     "id": "founder-17",
@@ -229,7 +240,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-17.jpeg"
+    "photo": "portrait-17.jpeg",
+    "firstName": "Thomas"
   },
   {
     "id": "founder-04",
@@ -247,7 +259,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-04.jpeg"
+    "photo": "portrait-04.jpeg",
+    "firstName": "Gabriel"
   },
   {
     "id": "founder-09",
@@ -265,7 +278,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-09.jpeg"
+    "photo": "portrait-09.jpeg",
+    "firstName": "Joong-Won"
   },
   {
     "id": "founder-05",
@@ -284,7 +298,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-05.jpeg"
+    "photo": "portrait-05.jpeg",
+    "firstName": "Tommaso"
   },
   {
     "id": "founder-10",
@@ -304,7 +319,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-10.jpeg"
+    "photo": "portrait-10.jpeg",
+    "firstName": "Kassian"
   },
   {
     "id": "founder-11",
@@ -323,7 +339,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-11.jpeg"
+    "photo": "portrait-11.jpeg",
+    "firstName": "Rilind"
   },
   {
     "id": "founder-12",
@@ -343,7 +360,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-12.jpeg"
+    "photo": "portrait-12.jpeg",
+    "firstName": "Eric"
   },
   {
     "id": "founder-14",
@@ -359,7 +377,8 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-14.jpeg"
+    "photo": "portrait-14.jpeg",
+    "firstName": "Vladyslav"
   },
   {
     "id": "founder-13",
@@ -378,6 +397,7 @@
       "midterm",
       "final"
     ],
-    "photo": "portrait-13.jpeg"
+    "photo": "portrait-13.jpeg",
+    "firstName": "Lasse"
   }
 ]
