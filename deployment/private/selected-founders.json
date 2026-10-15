@@ -391,9 +391,10 @@
       "LMU"
     ],
     "chips": [
-      "European patent filing co-inventor",
-      "5 years building production AI agents",
-      "Founded an agentic AI consultancy"
+      "AI Agent Engineer at SAP",
+      "Co-inventor, European patent filing on EV battery degradation",
+      "Founded an agentic AI consultancy",
+      "CHECK24 GenDev scholar"
     ],
     "line": "Building custom software for small businesses around how they really work.",
     "packages": [
@@ -402,7 +403,7 @@
     ],
     "photo": "portrait-12.jpeg",
     "firstName": "Eric",
-    "education": "MSc Data Science studies, LMU Elite Study Group"
+    "education": "MSc Data Science, LMU Elite Study Group"
   },
   {
     "id": "founder-14",
@@ -431,11 +432,12 @@
     "vertical": "Developer platforms",
     "institutions": [
       "TUM",
-      "IBM"
+      "SAP"
     ],
     "chips": [
-      "Open-source cloud tooling maintainer, 120k+ installs",
-      "Grew internal platform adoption fivefold",
+      "Open-source SAP cloud tooling maintainer, 120k+ installs",
+      "Built LLM tools for legal-contract analysis",
+      "Certified Kubernetes Administrator",
       "Finalist, IBM Challenge hackathon"
     ],
     "line": "Building tailored business software that starts from the process, not the package.",
