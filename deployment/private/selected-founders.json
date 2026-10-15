@@ -266,12 +266,13 @@
     "id": "founder-09",
     "vertical": "AI agents",
     "institutions": [
-      "TUM"
+      "TUM",
+      "Former CTO of Tenmin"
     ],
     "chips": [
       "2nd place, Agentic Payments Hackathon at Y Combinator",
       "Won the TUM.ai E-Lab final pitch",
-      "Former CTO of Tenmin — 300k users, 400k+ installations"
+      "Tenmin: 300k users, 400k+ installations"
     ],
     "line": "Building shared memory so AI agents can finish longer tasks.",
     "packages": [
