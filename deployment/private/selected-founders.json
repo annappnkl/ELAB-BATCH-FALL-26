@@ -583,5 +583,121 @@
     ],
     "firstName": "Bartu",
     "verticalGroup": "climate"
+  },
+  {
+    "id": "founder-15",
+    "vertical": "Patent tech",
+    "institutions": [
+      "European Patent Office",
+      "TUM"
+    ],
+    "chips": [
+      "Published at IEEE",
+      "Research grant winner",
+      "Top placement, UNDP x Samsung climate AI hackathon"
+    ],
+    "line": "Building a way to spot which patents deserve an expert's time.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Emre",
+    "verticalGroup": "trade"
+  },
+  {
+    "id": "founder-18",
+    "vertical": "Climate analytics",
+    "institutions": [
+      "RWTH Aachen"
+    ],
+    "chips": [
+      "1st place, EESTEC Challenge",
+      "1st place, Hackmining Techathon",
+      "Robot grasping pipeline on a UR5 arm"
+    ],
+    "line": "Building a map workspace for comparing climate interventions.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Amol",
+    "verticalGroup": "climate"
+  },
+  {
+    "id": "founder-31",
+    "vertical": "Payments",
+    "institutions": [
+      "HEC Paris",
+      "Ledger",
+      "Stripe"
+    ],
+    "chips": [
+      "Payments and stablecoin product management"
+    ],
+    "line": "Building payments for the age of autonomous AI agents.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-31.jpeg",
+    "firstName": "Abhinav",
+    "verticalGroup": "finance"
+  },
+  {
+    "id": "founder-33",
+    "vertical": "Space hardware",
+    "institutions": [
+      "NTNU"
+    ],
+    "chips": [
+      "Zero-gravity propellant level sensor R&D",
+      "Electronics for in-space manufacturing hardware",
+      "Avionics and rocket engine electronics"
+    ],
+    "line": "Building a way to measure propellant in zero gravity.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-33.jpeg",
+    "firstName": "Sheikha",
+    "verticalGroup": "hardware",
+    "education": "MSc Electrical Engineering"
+  },
+  {
+    "id": "founder-20",
+    "vertical": "Geospatial AI",
+    "institutions": [],
+    "chips": [
+      "3+ years satellite imagery data science",
+      "1st prize, AI business pitch, Hiroshima University",
+      "Poster at a geoscience conference"
+    ],
+    "line": "Building location intelligence for climate decisions.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Khuzaima",
+    "verticalGroup": "climate"
+  },
+  {
+    "id": "founder-26",
+    "vertical": "Creative AI",
+    "institutions": [
+      "Dassault Systèmes"
+    ],
+    "chips": [
+      "Generative AI for 3D material creation",
+      "2nd place, ZEISS track, HackXplore",
+      "Video campaigns for global brands"
+    ],
+    "line": "Building director-level control for AI image and video.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Michael",
+    "verticalGroup": "spatial"
   }
 ]
