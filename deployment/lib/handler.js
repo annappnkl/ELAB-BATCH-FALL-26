@@ -4,6 +4,7 @@ import {redis,read,write,grantKey,redeem} from './store.js';
 import {adminPage,isAdmin,adminEmails} from './admin.js';
 import {batchPage,packages} from './pages.js';
 import {sendCode,verifyCode} from './email-auth.js';
+import {workshopGate} from './workshop.js';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const sign=(value,secret)=>createHmac('sha256',secret).update(value).digest('base64url');
 const equal=(a,b)=>typeof a==='string' && typeof b==='string' && Buffer.byteLength(a)===Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a),Buffer.from(b));
@@ -24,6 +25,30 @@ export function createHandler(accessPage){return {async fetch(request){
  const cookies=Object.fromEntries((request.headers.get('cookie')||'').split(';').map(s=>s.trim().split(/=(.*)/s)).filter(s=>s[0]).map(s=>[s[0],s[1]||'']));
  const session=unpack(cookies.elab_session,secret);
  try {
+  if(url.pathname==='/workshop'||url.pathname.startsWith('/workshop/')){
+   const workshopSession=unpack(cookies.elab_workshop,secret);
+   const workshopAccess=workshopSession?.purpose==='workshop'&&workshopSession.expires>Date.now();
+   const gate=(error=false)=>response(workshopGate(error),error?401:200,{'Content-Type':'text/html; charset=utf-8'});
+   if(request.method==='POST'){
+    if(request.headers.get('origin')!==origin)return response('Please open the workshop page on this site.',403);
+    if(url.pathname==='/workshop/logout')return response('',303,{'Location':'/workshop','Set-Cookie':'elab_workshop=; HttpOnly; Secure; SameSite=Strict; Path=/workshop; Max-Age=0'});
+    if(url.pathname!=='/workshop')return response('Not found',404);
+    const body=await request.text();if(body.length>1024)return response('Request too large',413);
+    if(!equal(new URLSearchParams(body).get('password'),'workshop'))return gate(true);
+    const token=pack({purpose:'workshop',expires:Date.now()+7*86400000},secret);
+    return response('',303,{'Location':'/workshop','Set-Cookie':`elab_workshop=${token}; HttpOnly; Secure; SameSite=Strict; Path=/workshop; Max-Age=604800`});
+   }
+   if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405);
+   if(url.pathname==='/workshop')return workshopAccess?response(batchPage({partner:true,workshop:true,vertical:url.searchParams.get('vertical')}),200,{'Content-Type':'text/html; charset=utf-8'}):gate();
+   if(!workshopAccess)return response('Not found',404);
+   if(url.pathname.startsWith('/workshop/founder-assets/')){
+    const filename=url.pathname.slice('/workshop/founder-assets/'.length);
+    const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
+    if(!/^portrait-\d{2}\.jpeg$/.test(filename)||!founders.some(f=>f.photo===filename))return response('Not found',404);
+    return response(readFileSync(new URL('../private/portraits/'+filename,import.meta.url)),200,{'Content-Type':'image/jpeg'});
+   }
+   return response('Not found',404);
+  }
   let grant=null;
   if(session?.expires>Date.now())grant=await read(grantKey(session.id));
   if(!active(grant))grant=null;
