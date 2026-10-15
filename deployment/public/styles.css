@@ -202,14 +202,11 @@ ul { list-style: none; padding: 0; margin: 0; }
 
 .pitch-package.final .coming-chip { background:#fff; }
 
-.final-package-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-@media(max-width:1100px) { .final-package-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-@media(max-width:600px) { .final-package-grid { grid-template-columns:1fr; } }
 
 .package-card p:not(.eyebrow) { color:var(--ink); }
 
-.midterm-package-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.final-package-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.midterm-package-grid { grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)); }
+.final-package-grid { grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr)); }
 @media(max-width:1100px) { .midterm-package-grid,.final-package-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .midterm-package-grid,.final-package-grid { grid-template-columns:1fr; } }
 
@@ -237,3 +234,21 @@ ul { list-style: none; padding: 0; margin: 0; }
 .past-highlights summary { cursor:pointer; font-size:clamp(22px,3vw,32px); letter-spacing:-.035em; padding:12px 0; }
 .past-highlights details[open] summary { margin-bottom:28px; }
 .past-highlights summary:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
+
+.individual-founders { grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 28px; }
+.individual-founders .profile-card { padding:0; border:0; background:white; border-radius:0; }
+.individual-founders .founder-portrait { width:100%; max-width:260px; height:auto; }
+.individual-founders .founder-teaser-copy { gap:14px; padding:22px 0 0; }
+.individual-founders .founder-vertical { margin:0; font-size:22px; color:var(--ink); }
+.individual-founders .tags { gap:7px; }
+.individual-founders .tags li { padding:7px 11px; font-size:12px; }
+.individual-founders .founder-working { margin:0; color:var(--ink); font-size:17px; line-height:1.5; }
+@media(max-width:1000px) { .individual-founders { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { .individual-founders { grid-template-columns:1fr; } }
+
+/* Make the Final partnership's stage presence visible before the perks. */
+.stage-spotlight { margin:0 0 24px; padding:28px 32px; border-radius:20px; background:var(--ink); color:white; }
+.stage-spotlight .stage-label { margin:0 0 10px; font-size:13px; text-transform:uppercase; letter-spacing:.09em; color:#ded2f4; }
+.stage-spotlight h3 { margin:0 0 12px; font-size:clamp(26px,3vw,40px); font-weight:400; letter-spacing:-.035em; line-height:1.15; }
+.stage-spotlight p:last-child { margin:0; max-width:760px; font-size:17px; line-height:1.6; color:white; }
+@media(max-width:600px) { .stage-spotlight { padding:24px; } }

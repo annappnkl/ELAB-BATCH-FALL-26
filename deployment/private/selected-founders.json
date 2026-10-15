@@ -1,1 +1,394 @@
-[]
+[
+  {
+    "id": "founder-01",
+    "vertical": "Robotics",
+    "institutions": [
+      "Oxford",
+      "KPMG"
+    ],
+    "chips": [
+      "3 years robotics-focused deep-tech VC",
+      "Led or co-led 8 deep-tech investments",
+      "2nd place, NVIDIA Isaac Sim robotics hackathon"
+    ],
+    "line": "Building robots that learn factory picking from human demonstrations.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-01.jpeg"
+  },
+  {
+    "id": "founder-06",
+    "vertical": "Knowledge AI",
+    "institutions": [
+      "TUM",
+      "LMU",
+      "Tools for Humanity"
+    ],
+    "chips": [
+      "3 hackathon wins in 2026",
+      "2 years production ML for identity verification",
+      "Open-source AI coding tools"
+    ],
+    "line": "Building AI that preserves company know-how through voice interviews.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-06.jpeg"
+  },
+  {
+    "id": "founder-24",
+    "vertical": "Spatial AI",
+    "institutions": [
+      "CARIAD (Volkswagen)",
+      "Bosch",
+      "TUM"
+    ],
+    "chips": [
+      "9+ years in AI performance and HPC",
+      "Edge-AI model quantization for automotive chips",
+      "28x CUDA speedup over OpenMP"
+    ],
+    "line": "Turning hand-drawn floor plans into walkable 3D homes.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-24.jpeg"
+  },
+  {
+    "id": "founder-27",
+    "vertical": "Supply chains",
+    "institutions": [
+      "TUM",
+      "Amazon Web Services",
+      "Snowflake"
+    ],
+    "chips": [
+      "Founding engineer building AI agents",
+      "Taught software engineering to 1,000+ students a year",
+      "Graph RAG research"
+    ],
+    "line": "Building software that wins and manages freight tenders.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-27.jpeg"
+  },
+  {
+    "id": "founder-32",
+    "vertical": "Industrial hardware",
+    "institutions": [
+      "TUM"
+    ],
+    "chips": [
+      "Peer-reviewed IEEE paper on 5G security",
+      "Best pitch award at a KPMG event",
+      "Embedded systems and IoT hardware"
+    ],
+    "line": "Building wearables that give factory workers real-time feedback.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-32.jpeg"
+  },
+  {
+    "id": "founder-02",
+    "vertical": "Industrial automation",
+    "institutions": [
+      "TUM",
+      "Fraunhofer",
+      "German Aerospace Center"
+    ],
+    "chips": [
+      "Patent application, electrolyser monitoring",
+      "Robot picking system at 1,300 items per second",
+      "Published robotics research (IEEE)"
+    ],
+    "line": "Building complete robot cells for industrial picking and kitting.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-02.jpeg"
+  },
+  {
+    "id": "founder-30",
+    "vertical": "Finance",
+    "institutions": [
+      "Lazard",
+      "Jefferies"
+    ],
+    "chips": [
+      "M&A valuation and fairness-opinion work",
+      "Co-founded a supply-chain transparency startup"
+    ],
+    "line": "Building a financial layer that shows what each product really earns.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-30.jpeg"
+  },
+  {
+    "id": "founder-07",
+    "vertical": "Enterprise AI",
+    "institutions": [
+      "Porsche",
+      "University of Stuttgart"
+    ],
+    "chips": [
+      "1st place, EHL Paris Research Hackathon",
+      "1st place, TUM.ai x Unite Hackathon",
+      "RAG knowledge systems in automotive"
+    ],
+    "line": "Building a way to capture company expertise before people change roles.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-07.jpeg"
+  },
+  {
+    "id": "founder-16",
+    "vertical": "Supply chains",
+    "institutions": [
+      "Oxford",
+      "BNP Paribas"
+    ],
+    "chips": [
+      "Raised £60K to fund her Oxford degree",
+      "Investor, Oxford Seed Fund",
+      "President, Oxford Founders Society"
+    ],
+    "line": "Building an AI customs broker to make Europe's supply chains traceable.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-16.jpeg"
+  },
+  {
+    "id": "founder-19",
+    "vertical": "Climate tech",
+    "institutions": [
+      "RWTH Aachen",
+      "Siemens"
+    ],
+    "chips": [
+      "1st place, AI x City Climate Action Hackathon, Climate Week NYC",
+      "Robotics research for wind turbines",
+      "National prize, 5G start-up competition"
+    ],
+    "line": "Building geospatial AI that helps analysts decide where to act on climate.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-19.jpeg"
+  },
+  {
+    "id": "founder-25",
+    "vertical": "3D and vision",
+    "institutions": [
+      "TUM"
+    ],
+    "chips": [
+      "First-author paper at ICLR 2026",
+      "Paper at WACV 2025",
+      "3rd place, SemEval 2025 shared task"
+    ],
+    "line": "Building reviewed 3D building models that stay in sync with the plans.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-25.jpeg"
+  },
+  {
+    "id": "founder-08",
+    "vertical": "Enterprise AI",
+    "institutions": [
+      "Allianz",
+      "TUM"
+    ],
+    "chips": [
+      "1st place, Anthropic x TUM.ai Hackathon",
+      "Supported AI coding rollout to 13,000+ employees",
+      "Student ambassador, ethical AI user group"
+    ],
+    "line": "Building ways for AI agents to share knowledge without breaking access rules.",
+    "packages": [
+      "midterm",
+      "final"
+    ]
+  },
+  {
+    "id": "founder-17",
+    "vertical": "Trade compliance",
+    "institutions": [
+      "Microsoft",
+      "Imperial College London"
+    ],
+    "chips": [
+      "Shipped Xbox Design Lab features",
+      "CTO of an agent-based simulation startup",
+      "Co-founded an e-commerce brand, 600+ products"
+    ],
+    "line": "Building AI that classifies goods and proves origin for customs duties.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-17.jpeg"
+  },
+  {
+    "id": "founder-04",
+    "vertical": "Humanoid robots",
+    "institutions": [
+      "Politecnico di Milano"
+    ],
+    "chips": [
+      "Reinforcement and imitation learning for legged robots",
+      "Led 5 engineers on robot localization",
+      "Drone contest runner-up"
+    ],
+    "line": "Building a software layer that teaches humanoid robots industrial skills.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-04.jpeg"
+  },
+  {
+    "id": "founder-09",
+    "vertical": "AI agents",
+    "institutions": [
+      "TUM"
+    ],
+    "chips": [
+      "2nd place, Agentic Payments Hackathon at Y Combinator",
+      "Won the TUM.ai E-Lab final pitch",
+      "Co-founded an AI tutor app, 300k+ downloads"
+    ],
+    "line": "Building shared memory so AI agents can finish longer tasks.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-09.jpeg"
+  },
+  {
+    "id": "founder-05",
+    "vertical": "Robot learning",
+    "institutions": [
+      "ETH Zürich",
+      "Politecnico di Milano"
+    ],
+    "chips": [
+      "Accepted at EMNLP 2026 Findings",
+      "Workshop papers at ICRA and ECCV",
+      "Physical AI research for humanoids"
+    ],
+    "line": "Building the learning stack that takes robot skills from simulation to the factory.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-05.jpeg"
+  },
+  {
+    "id": "founder-10",
+    "vertical": "Workplace AI",
+    "institutions": [
+      "TUM"
+    ],
+    "chips": [
+      "PhD research on strategic multi-agent AI",
+      "Deep reinforcement learning for equilibria in games",
+      "Taught and supervised theses"
+    ],
+    "line": "Building an AI dashboard that tracks who owes what at work.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-10.jpeg"
+  },
+  {
+    "id": "founder-11",
+    "vertical": "AI research",
+    "institutions": [
+      "Max Planck Institute",
+      "RWTH Aachen"
+    ],
+    "chips": [
+      "Accepted at NeurIPS 2026",
+      "Paper at AISTATS 2025",
+      "Multi-agent learning theory"
+    ],
+    "line": "Building AI that chases missing information across teams.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-11.jpeg"
+  },
+  {
+    "id": "founder-12",
+    "vertical": "Business software",
+    "institutions": [
+      "SAP"
+    ],
+    "chips": [
+      "European patent filing co-inventor",
+      "5 years building production AI agents",
+      "Founded an agentic AI consultancy"
+    ],
+    "line": "Building custom software for small businesses around how they really work.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-12.jpeg"
+  },
+  {
+    "id": "founder-14",
+    "vertical": "AI research",
+    "institutions": [],
+    "chips": [
+      "Accepted at NeurIPS 2026, time-series foundation model",
+      "Best paper nominee, AutoML 2026",
+      "Top zero-shot forecasting model on a public benchmark"
+    ],
+    "line": "Building models that predict what an action will change, not just forecasts.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-14.jpeg"
+  },
+  {
+    "id": "founder-13",
+    "vertical": "Developer platforms",
+    "institutions": [
+      "TUM",
+      "IBM"
+    ],
+    "chips": [
+      "Open-source cloud tooling maintainer, 120k+ installs",
+      "Grew internal platform adoption fivefold",
+      "Finalist, IBM Challenge hackathon"
+    ],
+    "line": "Building tailored business software that starts from the process, not the package.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "photo": "portrait-13.jpeg"
+  }
+]

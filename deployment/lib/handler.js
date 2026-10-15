@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {redis,read,write,grantKey,redeem} from './store.js';
 import {adminPage,isAdmin,adminEmails} from './admin.js';
@@ -152,6 +153,14 @@ export function createHandler(accessPage){return {async fetch(request){
    return response('',303,{'Location':newGrant.role==='admin'?'/admin':'/','Set-Cookie':`elab_session=${tokenSession}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=31536000`});
   }
   if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405);
+  if(url.pathname.startsWith('/founder-assets/')){
+   if(!grant || grant.role==='teaser')return response('Not found',404);
+   const filename=url.pathname.slice('/founder-assets/'.length);
+   const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
+   const found=founders.find(f=>f.photo===filename && (admin || f.packages?.includes(grant.package||'midterm')));
+   if(!found || !/^portrait-\d{2}\.jpeg$/.test(filename))return response('Not found',404);
+   return response(readFileSync(new URL('../private/portraits/'+filename,import.meta.url)),200,{'Content-Type':'image/jpeg'});
+  }
   if(!grant)return ['/', '/index.html','/api','/api/index'].includes(url.pathname)?publicPage():response('Not found',404);
   if(!['/','/index.html','/api','/api/index'].includes(url.pathname))return response('Not found',404);
   const preview=admin?url.searchParams.get('preview'):null,role=preview==='teaser'?'teaser':preview==='partner'?'partner':grant.role;
