@@ -7,11 +7,15 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  const base=readFileSync(new URL('../private/batch.html',import.meta.url),'utf8');
  const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
  const allowed=event=>partner&&(workshop||access===event);
- const contactURL=(event='')=>'mailto:venture@tum-ai.com?'+[
-  ['cc','luisa.baumann@tum-ai.com,anna.papanakli@tum-ai.com,sahar.shokri@tum-ai.com'],
-  ['subject',`E-Lab ${event?event[0].toUpperCase()+event.slice(1)+' ':''}partnership interest`],
-  ['body',"Hey, I'm interested in this partnership."]
- ].map(([key,value])=>key+'='+encodeURIComponent(value)).join('&');
+ const contactURL=(event='')=>{
+  const offer=event==='midterm'?'Venture Scout (Midterm Pitch)':event==='final'?'Venture Champion (Final Pitch)':'';
+  const body=`Hello TUM.ai E-Lab team,\r\n\r\n${offer?`I am interested in the ${offer} partnership and would appreciate more information about the package and next steps.`:'I am interested in exploring a partnership with TUM.ai E-Lab. Could you please share more information about the available partnership opportunities and next steps?'}\r\n\r\nKind regards,`;
+  return 'mailto:venture@tum-ai.com?'+[
+   ['cc','luisa.baumann@tum-ai.com,anna.papanakli@tum-ai.com,sahar.shokri@tum-ai.com'],
+   ['subject',offer?`Partnership enquiry: ${offer} · TUM.ai E-Lab`:'Partnership enquiry · TUM.ai E-Lab'],
+   ['body',body]
+  ].map(([key,value])=>key+'='+encodeURIComponent(value)).join('&');
+ };
  const cta=event=>`<a class="package-cta" href="${esc(contactURL(event))}">Become a ${event==='midterm'?'Venture Scout':'Venture Champion'} <span aria-hidden="true">↗</span></a>`;
  const available=founders.filter(f=>f.packages?.some(allowed));
  const countChip=count=>`<span class="filter-count" aria-label="${count} founder profiles">${count}</span>`;
