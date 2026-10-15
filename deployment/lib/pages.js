@@ -69,5 +69,6 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  const groupedBase=currentBase.replace(/<ul class="stats vertical-stats"[\s\S]*?<\/ul>/,verticalChips).replace(/<li class="founder-card"><h2 class="card-vertical">([^<]+)<\/h2>/g,(match,label)=>{const group=verticals.find(([,name])=>name===label);return group?match.replace('<li class="founder-card">',`<li class="founder-card" id="vertical-${group[0]}">`):match;});
  const partnerBase=partner?groupedBase.replace(/<ul class="stages"[\s\S]*?<\/ul>/,stageSummary).replace(/<section class="founders"[\s\S]*?<\/section>/,''):groupedBase;
  const withInvite=partnerBase.replace(/(<section class="founders"[\s\S]*?)(\s*<\/section>)/,(_,content,close)=>content+verticalInvite+close);
- return withInvite.replace('<!-- PARTNER_SECTIONS -->',sections).replace(/^[ \t]+$/gm,'');
+ const navigation=`<header class="brand-header site-nav"><a class="site-nav-brand" href="/" aria-label="TUM.ai E-Lab home"><img class="brand-elab" src="/assets/elab.svg" alt="E-Lab"><span class="brand-divider" aria-hidden="true"></span><img class="brand-tumai" src="/assets/tumai.png" alt="TUM.ai"></a><nav class="site-nav-actions" aria-label="Main navigation"><a class="nav-sign-in" href="/login">Sign in</a><a class="nav-contact" href="${esc(contactURL())}">Get in touch <span aria-hidden="true">↗</span></a></nav></header>`;
+ return withInvite.replace(/<header class="brand-header"[\s\S]*?<\/header>/,navigation).replace('<!-- PARTNER_SECTIONS -->',sections).replace(/^[ \t]+$/gm,'');
 }

@@ -320,3 +320,12 @@ ul { list-style: none; padding: 0; margin: 0; }
 .pooled-card-heading { display:flex; align-items:flex-start; gap:12px; }
 .pooled-card-heading .card-vertical { flex:1; min-width:0; }
 .pooled-founder-count { flex-shrink:0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.85; font-variant-numeric:tabular-nums; opacity:.75; }
+
+.site-nav { justify-content:space-between; gap:24px; border-bottom:1px solid var(--line); padding-block:24px; }
+.site-nav-brand { display:flex; align-items:center; gap:20px; text-decoration:none; flex-shrink:0; }
+.site-nav-actions { display:flex; align-items:center; gap:12px; }
+.site-nav-actions a { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:12px 20px; border-radius:10px; border:1px solid var(--line); text-decoration:none; font-size:14px; line-height:1.2; white-space:nowrap; }
+.nav-sign-in { color:var(--ink); background:white; }
+.site-nav-actions .nav-contact { color:white; background:var(--ink); border-color:var(--ink); }
+.site-nav-actions a:hover { opacity:.8; }
+@media(max-width:540px) { .site-nav { gap:12px; padding:20px 16px; flex-wrap:wrap; } .site-nav-brand { gap:12px; } .site-nav .brand-elab { width:64px; } .site-nav .brand-tumai { width:76px; } .site-nav-actions { gap:8px; margin-left:auto; } .site-nav-actions a { padding:10px 12px; font-size:12px; } }

@@ -19,7 +19,7 @@ export function createHandler(accessPage){return {async fetch(request){
  const response=(body,status=200,extra={})=>new Response(request.method==='HEAD'?'':body,{status,headers:{...headers,...extra}});
  const page=(message,form='',status=200,extra={})=>response(accessPage(message,form),status,{'Content-Type':'text/html; charset=utf-8',...extra});
  const json=(data,status=200)=>response(JSON.stringify(data),status,{'Content-Type':'application/json'});
- const publicPage=()=>response(batchPage().replace('<main', '<nav class="updates-banner" aria-label="Account"><a href="/login">Sign in</a></nav><main'),200,{'Content-Type':'text/html; charset=utf-8'});
+ const publicPage=()=>response(batchPage(),200,{'Content-Type':'text/html; charset=utf-8'});
  if(['GET','HEAD'].includes(request.method)&&['/','/index.html','/api','/api/index'].includes(url.pathname)&&!(request.headers.get('cookie')||'').includes('elab_session='))return publicPage();
  if(!secret || secret.length<32 || !origin)return page('Partner access is being configured. Please try again later.','',503);
  const cookies=Object.fromEntries((request.headers.get('cookie')||'').split(';').map(s=>s.trim().split(/=(.*)/s)).filter(s=>s[0]).map(s=>[s[0],s[1]||'']));
