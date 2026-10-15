@@ -44,10 +44,10 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
   const groups=verticals.filter(([id])=>!activeVertical||activeVertical[0]===id);
-  const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="small-copy">Primary background mix across the 31 shared profiles; credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{
+  const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="small-copy">Credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{
    const members=available.filter(f=>f.verticalGroup===id),counts=new Map();
    for(const f of members){const group=primaryBackgrounds[f.id];counts.set(group,(counts.get(group)||0)+1);}
-   return `<article class="workshop-background-card"><h3>${label}</h3><p class="workshop-background-count">${members.length} founders</p><ul class="tags workshop-background-mix" aria-label="Primary background mix">${[...counts].map(([label,count])=>`<li class="credential">${count} ${esc(label)}</li>`).join('')}</ul><h4>Institutions &amp; experience</h4><ul class="tags" aria-label="Pooled institutions and experience">${signals[id].map(signal=>`<li class="name-drop">${esc(signal)}</li>`).join('')}</ul></article>`;
+   return `<article class="workshop-background-card"><h3>${label}</h3><p class="workshop-background-count">${members.length} founders</p><h4>Institutions &amp; experience</h4><ul class="tags" aria-label="Pooled institutions and experience">${signals[id].map(signal=>`<li class="name-drop">${esc(signal)}</li>`).join('')}</ul></article>`;
   }).join('')}</div></section>`;
   return workshopPage(verticalChips.replaceAll('founder profiles','founders'),overview);
  }
