@@ -14,13 +14,11 @@ test('workshop password, isolated access, private portraits, and vertical filter
  const setCookie=login.headers.get('set-cookie');assert.ok(setCookie.includes('HttpOnly; Secure; SameSite=Strict; Path=/workshop'));
  const cookie=setCookie.split(';')[0];
  const page=await call('/workshop',cookie);assert.equal(page.status,200);assert.ok(page.headers.get('cache-control').includes('no-store'));
- const html=await page.text();assert.equal((html.match(/data-founder=/g)||[]).length,31);
- for(const text of ['/workshop?vertical=robotics#current-founders','/workshop/founder-assets/portrait-01.jpeg'])assert.ok(html.includes(text),text);
- for(const text of ['What the workshop should unlock','workshop-focus','Venture Scout','Venture Champion','Partner updates','Manage access','Founder Dinner','€54,000','Past E-Lab highlights'])assert.ok(!html.includes(text),text);
- for(const id of ['18','20','26','31','33'])assert.ok(html.includes('data-founder="founder-'+id+'"'));
- assert.ok(html.includes('/workshop/founder-assets/portrait-33.jpeg'));
- const filtered=await(await call('/workshop?vertical=climate',cookie)).text();assert.equal((filtered.match(/data-founder=/g)||[]).length,6);
- assert.equal((await call('/workshop/founder-assets/portrait-01.jpeg',cookie)).headers.get('content-type'),'image/jpeg');
+ const html=await page.text();
+ for(const text of ['69.6%','21.7%','8.7%','Backgrounds by vertical','/workshop?vertical=robotics#current-founders'])assert.ok(html.includes(text),text);
+ for(const text of ['data-founder=','portrait-','Extantia','Disney','Tenmin','3,000+','founder-first-name','Venture Scout','Venture Champion'])assert.ok(!html.includes(text),text);
+ const filtered=await(await call('/workshop?vertical=climate',cookie)).text();assert.ok(filtered.includes('Energy engineering, grid operations'));assert.ok(!filtered.includes('Robotics, software engineering, simulation'));
+ assert.equal((await call('/workshop/founder-assets/portrait-01.jpeg',cookie)).status,404);
  assert.equal((await call('/workshop/founder-assets/not-a-profile.jpeg',cookie)).status,404);
  assert.equal((await call('/founder-assets/portrait-01.jpeg',cookie)).status,404);
  assert.equal((await call('/admin',cookie)).status,403);

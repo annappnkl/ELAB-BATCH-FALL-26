@@ -41,12 +41,6 @@ export function createHandler(accessPage){return {async fetch(request){
    if(!['GET','HEAD'].includes(request.method))return response('Method not allowed',405);
    if(url.pathname==='/workshop')return workshopAccess?response(batchPage({partner:true,workshop:true,vertical:url.searchParams.get('vertical')}),200,{'Content-Type':'text/html; charset=utf-8'}):gate();
    if(!workshopAccess)return response('Not found',404);
-   if(url.pathname.startsWith('/workshop/founder-assets/')){
-    const filename=url.pathname.slice('/workshop/founder-assets/'.length);
-    const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
-    if(!/^portrait-\d{2}\.jpeg$/.test(filename)||!founders.some(f=>f.photo===filename))return response('Not found',404);
-    return response(readFileSync(new URL('../private/portraits/'+filename,import.meta.url)),200,{'Content-Type':'image/jpeg'});
-   }
    return response('Not found',404);
   }
   let grant=null;
