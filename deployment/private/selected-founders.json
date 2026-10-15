@@ -352,8 +352,7 @@
     ],
     "chips": [
       "PhD research on strategic multi-agent AI",
-      "Deep reinforcement learning for equilibria in games",
-      "Taught and supervised theses"
+      "Deep reinforcement learning for equilibria in games"
     ],
     "line": "Building an AI dashboard that tracks who owes what at work.",
     "packages": [
