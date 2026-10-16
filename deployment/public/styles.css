@@ -52,7 +52,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   font-size: 15px;
   line-height: 1.45;
 }
-.founder-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
+.founder-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; gap: 16px; }
 .founder-card {
   min-width: 0;
   height: 100%;
