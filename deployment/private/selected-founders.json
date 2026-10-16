@@ -725,10 +725,12 @@
     "vertical": "Lifestyle and wellbeing",
     "institutions": [
       "Procter & Gamble",
-      "Jade Hochschule"
+      "Jade University of Applied Sciences"
     ],
     "chips": [
-      "Co-op Management Intern, Research & Development"
+      "Benchmarked and deployed vision-language-action models on real robots at P&G",
+      "Built teleoperation and imitation-learning pipelines",
+      "Computer vision and predictive modelling research in healthcare"
     ],
     "line": "",
     "packages": [
@@ -736,20 +738,24 @@
       "final"
     ],
     "firstName": "Saman",
-    "verticalGroup": "health"
+    "verticalGroup": "health",
+    "education": "MSc Information Engineering · BSc Biomedical Engineering"
   },
   {
     "id": "founder-36",
     "vertical": "Lifestyle and wellbeing",
     "institutions": [
       "Siemens",
+      "FAU Erlangen-Nürnberg",
       "Procter & Gamble",
-      "FEMTEC"
+      "Tata Consultancy Services",
+      "Femtec"
     ],
     "chips": [
       "Anomaly-detection platform deployed at Siemens",
-      "Time-series forecasting, deep learning and computer vision",
-      "FEMTEC scholar"
+      "Took a computer-vision tool from concept to production at P&G",
+      "Best Circular Impact Award, Circular Hackfest 2025",
+      "Femtec scholar; wellbeing app innovation project with Deutsche Telekom"
     ],
     "line": "",
     "packages": [
@@ -757,6 +763,7 @@
       "final"
     ],
     "firstName": "Sushmita",
-    "verticalGroup": "health"
+    "verticalGroup": "health",
+    "education": "MSc Data Science"
   }
 ]

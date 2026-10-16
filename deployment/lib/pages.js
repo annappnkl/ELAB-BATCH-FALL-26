@@ -50,7 +50,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
    finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
-   health:['Procter & Gamble','Jade Hochschule','Siemens','FEMTEC scholarship','TU Berlin','Stony Brook University','Techstars Miami','IBM','Voice biomarker research','Data and ML engineering'],
+   health:['Procter & Gamble','Jade University of Applied Sciences','Siemens','FAU Erlangen-Nürnberg','Circular Hackfest award','Femtec scholarship','TU Berlin','Stony Brook University','Techstars Miami','IBM','Voice biomarker research','Data and ML engineering'],
    enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
   const groups=verticals;
