@@ -52,9 +52,14 @@ export function createHandler(accessPage){return {async fetch(request){
   const admin=isAdmin(grant);
   const csrf=session?sign('admin:'+session.id,secret):'';
   const loginForm=challenge=>`<form method="post" action="/login"><input type="hidden" name="csrf" value="${escape(challenge)}"><label>Email address<input name="email" type="email" autocomplete="email" required></label><button>Send sign-in code</button></form><p>Use the email address associated with your invitation.</p>`;
-  const loginCodeForm=(challenge,verification)=>`<form method="post" action="/login/verify"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><label>Email verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button>Sign in</button></form><p>Code expires in 10 minutes. <a href="/login">Request a new code</a></p>`;
+  const loginCodeForm=(challenge,verification)=>`<form method="post" action="/login/verify"><input type="hidden" name="csrf" value="${escape(challenge)}"><input type="hidden" name="verification" value="${escape(verification)}"><label>Email verification code<input name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required autofocus></label><button>Sign in</button></form><p>Code expires in 10 minutes. <a href="/login?new=1">Request a new code</a></p>`;
   if(url.pathname==='/login'&&request.method==='GET'){
-   const nonce=randomBytes(24).toString('base64url'),challenge=pack({purpose:'login',nonce,expires:Date.now()+900000},secret);
+   const pending=unpack(cookies.elab_login_pending,secret);
+   if(!url.searchParams.has('new')&&pending?.purpose==='login'&&pending.expires>Date.now()&&equal(pending.nonce,cookies.elab_login)){
+    const record=await read('elab:email-code:'+pending.verification);
+    if(record&&record.expires>Date.now()&&record.attempts<5&&record.context.nonce===pending.nonce&&record.context.id===pending.id)return page('Enter the sign-in code sent to your email. Check your inbox and spam folder.',loginCodeForm(pack(pending,secret),pending.verification));
+   }
+   const nonce=/^[A-Za-z0-9_-]{32}$/.test(cookies.elab_login||'')?cookies.elab_login:randomBytes(24).toString('base64url'),challenge=pack({purpose:'login',nonce,expires:Date.now()+900000},secret);
    return page('Sign in to your existing E-Lab access with an email verification code.',loginForm(challenge),200,{'Set-Cookie':`elab_login=${nonce}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=900`});
   }
   if(['/login','/login/verify'].includes(url.pathname)&&request.method==='POST'){
@@ -71,7 +76,7 @@ export function createHandler(accessPage){return {async fetch(request){
     let verification=randomBytes(24).toString('hex');
     if(existing){try{verification=await sendCode(id,verificationContext,email);}catch(error){if(error.message==='Storage unavailable'||error.message==='Storage is not configured')throw error;return page(escape(error.message),loginForm(form.get('csrf')),400);}}
     const next=pack({...verificationContext,expires:Date.now()+600000},secret);
-    return page('If this email has active access, a sign-in code has been sent. Check your inbox and spam folder. For first-time access, use your invitation link.',loginCodeForm(next,verification));
+    return page('If this email has active access, a sign-in code has been sent. Check your inbox and spam folder. For first-time access, use your invitation link.',loginCodeForm(next,verification),200,{'Set-Cookie':`elab_login_pending=${pack({...verificationContext,verification,expires:Date.now()+600000},secret)}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=600`});
    }
    const verified=await verifyCode(form.get('verification')||'',(form.get('code')||'').trim(),challenge.nonce,challenge.id||'');
    if(!verified||verified.purpose!=='login'||verified.grantId!==challenge.grantId||verified.email!==challenge.email)return page('The code is incorrect, expired, or has too many attempts. Try again or request a new code.',loginCodeForm(form.get('csrf'),form.get('verification')||''),400);

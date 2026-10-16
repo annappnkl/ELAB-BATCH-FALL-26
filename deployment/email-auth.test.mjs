@@ -10,6 +10,7 @@ test('email codes expire, lock after five failures, bind to one invitation/brows
   if(url==='https://api.resend.com/emails'){email=JSON.parse(options.body);return new Response('{}',{status:failSend?503:200});}
   const [command,...args]=JSON.parse(options.body);let result=null;
   if(command==='SET'){if(!args.includes('NX')||!db.has(args[0])){db.set(args[0],args[1]);result='OK';}}
+  if(command==='GET')result=db.get(args[0])??null;
   if(command==='INCR'){result=Number(db.get(args[0])||0)+1;db.set(args[0],String(result));}
   if(command==='DEL')result=db.delete(args[0])?1:0;
   if(command==='EXPIRE')result=1;
@@ -23,7 +24,9 @@ test('email codes expire, lock after five failures, bind to one invitation/brows
  const context={id:'invite-a',nonce:'browser-a',email:'recipient@example.test'};
  const create=async binding=>{const id=await sendCode(binding,context,context.email);return {id,code:email.text.match(/code is (\d{6})/)[1]};};
  try{
-  const first=await create('first');assert.deepEqual(email.to,['recipient@example.test']);assert.ok(!JSON.stringify([...db.values()]).includes(first.code));
+  const first=await create('first');
+  assert.equal(await sendCode('first',context,context.email),first.id);
+  await assert.rejects(()=>sendCode('first',{...context,nonce:'another-browser'},context.email),/Wait a minute/);assert.deepEqual(email.to,['recipient@example.test']);assert.ok(!JSON.stringify([...db.values()]).includes(first.code));
   assert.equal(await verifyCode(first.id,first.code,'browser-b',context.id),null);
   assert.equal(await verifyCode(first.id,first.code,context.nonce,'invite-b'),null);
   assert.deepEqual(await verifyCode(first.id,first.code,context.nonce,context.id),context);

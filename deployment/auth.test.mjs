@@ -56,7 +56,11 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const startLogin=async email=>{
   const page=await call('/login'),html=await page.text(),cookie=page.headers.get('set-cookie').split(';')[0],csrf=html.match(/name="csrf" value="([^" ]+)"/)[1];
   const post=(path,body,extra={})=>handler.fetch(new Request('https://example.test'+path,{method:'POST',headers:{origin:'https://example.test',cookie,...extra},body:new URLSearchParams(body)}));
-  const sent=await post('/login',{email,csrf});assert.equal(sent.status,200);const codeHTML=await sent.text();return {post,csrf:codeHTML.match(/name="csrf" value="([^" ]+)"/)[1],verification:codeHTML.match(/name="verification" value="([^" ]+)"/)[1]};
+  const sent=await post('/login',{email,csrf});assert.equal(sent.status,200);const codeHTML=await sent.text();
+  const repeated=await post('/login',{email,csrf});assert.equal(repeated.status,200);assert.ok((await repeated.text()).includes('name="code"'));
+  const pendingCookie=sent.headers.get('set-cookie').split(';')[0];
+  const resumed=await call('/login',cookie+'; '+pendingCookie);assert.ok((await resumed.text()).includes(email==='unknown@example.test'?'name="email"':'name="code"'));
+  return {post,csrf:codeHTML.match(/name="csrf" value="([^" ]+)"/)[1],verification:codeHTML.match(/name="verification" value="([^" ]+)"/)[1]};
  };
  const adminCount=sets.get('elab:grants').size,login=await startLogin('anna.papanakli@tum-ai.com');
  assert.deepEqual(deliveries.at(-1).to,['anna.papanakli@tum-ai.com']);const loginCode=deliveries.at(-1).text.match(/code is (\d{6})/)[1],loginBody={csrf:login.csrf,verification:login.verification,code:loginCode};
