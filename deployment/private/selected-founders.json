@@ -756,8 +756,7 @@
       "Siemens",
       "FAU Erlangen-Nürnberg",
       "Procter & Gamble",
-      "Tata Consultancy Services",
-      "Femtec"
+      "Tata Consultancy Services"
     ],
     "chips": [
       "Anomaly-detection platform deployed at Siemens",
@@ -772,6 +771,9 @@
     "firstName": "Sushmita",
     "verticalGroup": "health",
     "education": "MSc Data Science",
-    "photo": "portrait-36.jpeg"
+    "photo": "portrait-36.jpeg",
+    "topChips": [
+      "Femtec scholar"
+    ]
   }
 ]
