@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {workshopPage,stageSummary} from './workshop.js';
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const packages=['midterm','final'];
-const verticals=[['robotics','Robot learning and factory automation'],['trade','IP, trade and compliance'],['climate','Climate adaptation, energy and geospatial'],['spatial','Spatial modelling and controllable creative AI'],['supply','Supply chain, food and operations forecasting'],['finance','Agentic financial infrastructure and payments'],['hardware','Industrial quality assurance and space hardware'],['enterprise','Enterprise knowledge, AI and data']];
+const verticals=[['robotics','Robot learning and factory automation'],['trade','IP, trade and compliance'],['climate','Climate adaptation, energy and geospatial'],['spatial','Spatial modelling and controllable creative AI'],['supply','Supply chain, food and operations forecasting'],['finance','Agentic financial infrastructure and payments'],['hardware','Industrial quality assurance and space hardware'],['health','Lifestyle, health and wellbeing'],['enterprise','Enterprise knowledge, AI and data']];
 export function batchPage({partner=false,package:access='midterm',vertical='',preview=false,workshop=false}={}){
  const base=readFileSync(new URL('../private/batch.html',import.meta.url),'utf8');
  const founders=JSON.parse(readFileSync(new URL('../private/selected-founders.json',import.meta.url),'utf8'));
@@ -50,7 +50,8 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
    finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
-   enterprise:['TU Berlin','Techstars Miami','TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
+   health:['TU Berlin','Stony Brook University','Techstars Miami','IBM','Voice biomarker research','Data and ML engineering'],
+   enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
   const groups=verticals;
   const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="workshop-subtext">Credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{
