@@ -90,7 +90,10 @@
     "photo": "portrait-21.jpeg",
     "firstName": "Paola",
     "verticalGroup": "climate",
-    "education": "BEng Renewable Energies Engineering"
+    "education": "BEng Renewable Energies Engineering",
+    "topChips": [
+      "EXIST-Women scholar"
+    ]
   },
   {
     "id": "founder-27",
