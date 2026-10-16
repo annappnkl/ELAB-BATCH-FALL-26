@@ -137,7 +137,11 @@
     "photo": "portrait-32.jpeg",
     "firstName": "Aditi",
     "education": "MSc Communication and Electronics Engineering",
-    "verticalGroup": "hardware"
+    "verticalGroup": "hardware",
+    "topChips": [
+      "UnternehmerTUM XPLORE",
+      "DAAD WISE scholar"
+    ]
   },
   {
     "id": "founder-02",
