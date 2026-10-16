@@ -23,7 +23,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
  const filterURL=id=>`${workshop?'/workshop':'/'}?${new URLSearchParams({...preview?{preview:'partner',package:access}:{},...id?{vertical:id}:{}})}#current-founders`;
  const verticalChips=`${partner?`<p class="filter-label">${available.length} of 38 founders</p>`:''}<ul class="stats vertical-stats" aria-label="Batch verticals">${partner?`<li><a class="stat vertical-filter${!activeVertical?' is-active':''}" href="${esc(filterURL(''))}"${!activeVertical?' aria-current="true"':''}>All ${countChip(available.length)}</a></li>`:''}${verticals.map(([id,label])=>`<li><a class="stat vertical-filter${activeVertical?.[0]===id?' is-active':''}" href="${esc(partner?filterURL(id):'#vertical-'+id)}"${activeVertical?.[0]===id?' aria-current="true"':''}>${label}${partner?countChip(available.filter(f=>f.verticalGroup===id).length):''}</a></li>`).join('')}</ul>`;
  const selected=founders.filter(f=>f.packages?.some(allowed)&&(!activeVertical||f.verticalGroup===activeVertical[0]));
- const profiles=partner?`<ul class="profile-grid individual-founders" aria-label="Individual founder cards">${selected.map(f=>`<li class="profile-card" data-founder="${esc(f.id)}">${f.photo?`<img class="founder-portrait" src="/founder-assets/${esc(f.photo)}" alt="Founder portrait" loading="lazy" width="1024" height="1024">`:''}<div class="founder-teaser-copy">${workshop?'':`<h3 class="founder-first-name">${esc(f.firstName)}</h3>`}<p class="founder-vertical">${esc(f.vertical)}</p>${f.institutions.length?`<ul class="tags founder-institutions" aria-label="Institutions">${f.institutions.map(t=>`<li class="name-drop">${esc(t)}</li>`).join('')}</ul>`:''}<ul class="tags founder-achievements" aria-label="Credentials">${(f.education?[f.education,...f.chips]:f.chips).map(t=>`<li class="credential">${esc(t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`:'';
+ const profiles=partner?`<ul class="profile-grid individual-founders" aria-label="Individual founder cards">${selected.map(f=>`<li class="profile-card" data-founder="${esc(f.id)}">${f.photo?`<img class="founder-portrait" src="/founder-assets/${esc(f.photo)}" alt="Founder portrait" loading="lazy" width="1024" height="1024">`:''}<div class="founder-teaser-copy"><p class="founder-vertical">${esc(f.vertical)}</p>${f.institutions.length?`<ul class="tags founder-institutions" aria-label="Institutions">${f.institutions.map(t=>`<li class="name-drop">${esc(t)}</li>`).join('')}</ul>`:''}<ul class="tags founder-achievements" aria-label="Credentials">${(f.education?[f.education,...f.chips]:f.chips).map(t=>`<li class="credential">${esc(t)}</li>`).join('')}</ul></div></li>`).join('')}</ul>`:'';
 
 
  const pitch=(event)=>{
@@ -40,7 +40,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    'founder-01':'commercial / investment','founder-02':'engineering','founder-03':'engineering','founder-04':'engineering','founder-05':'research',
    'founder-06':'engineering','founder-07':'engineering','founder-09':'engineering','founder-10':'research','founder-11':'research','founder-12':'engineering','founder-13':'engineering','founder-14':'research',
    'founder-16':'commercial / investment','founder-17':'product','founder-18':'engineering','founder-19':'engineering','founder-20':'research','founder-21':'engineering','founder-22':'commercial / operations','founder-23':'engineering',
-   'founder-24':'engineering','founder-25':'research','founder-26':'creative / product','founder-27':'engineering','founder-28':'commercial / operations','founder-29':'research','founder-30':'commercial / investment','founder-31':'product','founder-32':'engineering','founder-33':'engineering'
+   'founder-24':'engineering','founder-25':'research','founder-26':'creative / product','founder-27':'engineering','founder-28':'commercial / operations','founder-29':'research','founder-30':'commercial / investment','founder-31':'product','founder-32':'engineering','founder-33':'engineering','founder-34':'research'
   };
   const signals={
    robotics:['Oxford','ETH Zurich','TUM','BMW','Fraunhofer','German Aerospace Center','Deep-tech VC experience','2nd place, NVIDIA robotics hackathon'],
@@ -50,7 +50,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
    finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
-   enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
+   enterprise:['TU Berlin','Techstars Miami','TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
   const groups=verticals;
   const overview=`<section id="current-founders" class="workshop-section"><h2>Backgrounds by vertical</h2><p class="workshop-subtext">Credentials are pooled within each vertical.</p><div class="workshop-background-grid">${groups.map(([id,label])=>{

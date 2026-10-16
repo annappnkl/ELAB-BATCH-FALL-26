@@ -694,5 +694,30 @@
     "verticalGroup": "spatial",
     "photo": "portrait-26.jpeg",
     "education": "BSc Computer Engineering"
+  },
+  {
+    "id": "founder-34",
+    "vertical": "Voice biomarkers",
+    "institutions": [
+      "TU Berlin",
+      "Stony Brook University",
+      "Techstars Miami",
+      "IBM"
+    ],
+    "chips": [
+      "Associate Researcher, TU Berlin AHMS lab",
+      "Founder and Lead Engineer, Labrador Data Retrieval",
+      "Reduced automated ETL processing time by ~80%",
+      "Advisor and lead mentor, Techstars Miami"
+    ],
+    "line": "Developing speech-based biomarkers for early detection of neurodegenerative disease.",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Alexander",
+    "verticalGroup": "enterprise",
+    "education": "BSc Applied Mathematics",
+    "photo": "portrait-34.jpeg"
   }
 ]
