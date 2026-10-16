@@ -719,5 +719,44 @@
     "verticalGroup": "health",
     "education": "BSc Applied Mathematics",
     "photo": "portrait-34.jpeg"
+  },
+  {
+    "id": "founder-35",
+    "vertical": "Lifestyle and wellbeing",
+    "institutions": [
+      "Procter & Gamble",
+      "Jade Hochschule"
+    ],
+    "chips": [
+      "Co-op Management Intern, Research & Development"
+    ],
+    "line": "",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Saman",
+    "verticalGroup": "health"
+  },
+  {
+    "id": "founder-36",
+    "vertical": "Lifestyle and wellbeing",
+    "institutions": [
+      "Siemens",
+      "Procter & Gamble",
+      "FEMTEC"
+    ],
+    "chips": [
+      "Anomaly-detection platform deployed at Siemens",
+      "Time-series forecasting, deep learning and computer vision",
+      "FEMTEC scholar"
+    ],
+    "line": "",
+    "packages": [
+      "midterm",
+      "final"
+    ],
+    "firstName": "Sushmita",
+    "verticalGroup": "health"
   }
 ]

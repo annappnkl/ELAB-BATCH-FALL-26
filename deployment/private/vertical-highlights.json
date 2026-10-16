@@ -283,6 +283,22 @@
     {
       "founder": "founder-34",
       "credential": "Advisor and lead mentor, Techstars Miami"
+    },
+    {
+      "founder": "founder-35",
+      "credential": "Co-op Management Intern, Research & Development"
+    },
+    {
+      "founder": "founder-36",
+      "credential": "Time-series forecasting, deep learning and computer vision"
+    },
+    {
+      "founder": "founder-36",
+      "credential": "FEMTEC scholar"
+    },
+    {
+      "founder": "founder-36",
+      "credential": "Anomaly-detection platform deployed at Siemens"
     }
   ]
 }

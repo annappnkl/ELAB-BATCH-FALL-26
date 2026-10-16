@@ -40,7 +40,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    'founder-01':'commercial / investment','founder-02':'engineering','founder-03':'engineering','founder-04':'engineering','founder-05':'research',
    'founder-06':'engineering','founder-07':'engineering','founder-09':'engineering','founder-10':'research','founder-11':'research','founder-12':'engineering','founder-13':'engineering','founder-14':'research',
    'founder-16':'commercial / investment','founder-17':'product','founder-18':'engineering','founder-19':'engineering','founder-20':'research','founder-21':'engineering','founder-22':'commercial / operations','founder-23':'engineering',
-   'founder-24':'engineering','founder-25':'research','founder-26':'creative / product','founder-27':'engineering','founder-28':'commercial / operations','founder-29':'research','founder-30':'commercial / investment','founder-31':'product','founder-32':'engineering','founder-33':'engineering','founder-34':'research'
+   'founder-24':'engineering','founder-25':'research','founder-26':'creative / product','founder-27':'engineering','founder-28':'commercial / operations','founder-29':'research','founder-30':'commercial / investment','founder-31':'product','founder-32':'engineering','founder-33':'engineering','founder-34':'research','founder-35':'research','founder-36':'engineering'
   };
   const signals={
    robotics:['Oxford','ETH Zurich','TUM','BMW','Fraunhofer','German Aerospace Center','Deep-tech VC experience','2nd place, NVIDIA robotics hackathon'],
@@ -50,7 +50,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
    finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],
-   health:['TU Berlin','Stony Brook University','Techstars Miami','IBM','Voice biomarker research','Data and ML engineering'],
+   health:['Procter & Gamble','Jade Hochschule','Siemens','FEMTEC scholarship','TU Berlin','Stony Brook University','Techstars Miami','IBM','Voice biomarker research','Data and ML engineering'],
    enterprise:['TUM','LMU','SAP','Porsche','Max Planck Institute','Oxford','NeurIPS research acceptance','Former AI startup CTO']
   };
   const groups=verticals;

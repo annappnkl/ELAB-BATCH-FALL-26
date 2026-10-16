@@ -95,9 +95,9 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(!midtermHTML.includes('Founders from past batches'));
  assert.ok(midtermHTML.includes('<details><summary>Past E-Lab highlights</summary>'));
  assert.ok(leadHTML.includes('Founders from past batches'));
- assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,32);
- assert.ok(midtermHTML.includes('32 of 38 founders'));
- assert.ok(midtermHTML.includes('aria-label="32 founder profiles">32</span>'));
+ assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,34);
+ assert.ok(midtermHTML.includes('34 of 38 founders'));
+ assert.ok(midtermHTML.includes('aria-label="34 founder profiles">34</span>'));
  assert.ok(midtermHTML.includes('Robot learning and factory automation<span class="filter-count" aria-label="5 founder profiles">5</span>'));
  assert.ok(midtermHTML.includes('class="batch-stats"'));
  assert.ok(midtermHTML.indexOf('aria-label="Stage distribution"')<midtermHTML.indexOf('aria-label="Batch verticals"'));
@@ -118,7 +118,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(roboticsHTML.includes('Show all founders'));
  assert.ok(!roboticsHTML.includes('id="final"'));
  const invalidFilterHTML=await(await call('/?vertical=unknown',partnerCookie)).text();
- assert.equal((invalidFilterHTML.match(/data-founder=/g)||[]).length,32);
+ assert.equal((invalidFilterHTML.match(/data-founder=/g)||[]).length,34);
  const adminFilterHTML=await(await call('/?preview=partner&package=final&vertical=robotics',adminCookie)).text();
  assert.ok(adminFilterHTML.includes('preview=partner&amp;package=final&amp;vertical=trade#current-founders'));
  assert.ok(adminFilterHTML.includes('id="final"'));
@@ -135,7 +135,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const finalInvite=await(await api('invite',{email:'final@example.test',role:'partner',package:'final',signedPaid:true,endDate:'2099-02-01',inviteDate:'2099-01-01'})).json();
  const finalCookie=await enter(new URL(finalInvite.link).searchParams.get('token'));
  const finalHTML=await(await call('/',finalCookie)).text();assert.ok(finalHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));assert.ok(!finalHTML.includes('available here from 18 November'));
- assert.equal((finalHTML.match(/data-founder=/g)||[]).length,32);
+ assert.equal((finalHTML.match(/data-founder=/g)||[]).length,34);
  assert.ok(finalHTML.includes('id="final"'));
  assert.ok(!finalHTML.includes('id="midterm"'));
  assert.ok(!finalHTML.includes('Venture Scout'));
