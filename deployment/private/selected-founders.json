@@ -679,30 +679,6 @@
     "photo": "portrait-20.jpeg"
   },
   {
-    "id": "founder-26",
-    "vertical": "Creative AI",
-    "institutions": [
-      "Dassault Systèmes"
-    ],
-    "chips": [
-      "Generative AI Engineer at Dassault Systèmes",
-      "AI research on control of generative models, TH Nürnberg",
-      "Selected for ELLIS Summer School in Machine Learning and Computer Vision",
-      "2nd place, ZEISS track, HackXplore",
-      "1st place, SCAD Film Challenge, 3,000+ entries",
-      "Selected for Berlinale Talents Durban"
-    ],
-    "line": "Building director-level control for AI image and video.",
-    "packages": [
-      "midterm",
-      "final"
-    ],
-    "firstName": "Michael",
-    "verticalGroup": "spatial",
-    "photo": "portrait-26.jpeg",
-    "education": "BSc Computer Engineering"
-  },
-  {
     "id": "founder-34",
     "vertical": "Voice biomarkers",
     "institutions": [

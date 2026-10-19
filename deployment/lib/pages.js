@@ -39,7 +39,7 @@ export function batchPage({partner=false,package:access='midterm',vertical='',pr
    robotics:['Oxford','ETH Zurich','TUM','BMW','Fraunhofer','German Aerospace Center','Deep-tech VC experience','2nd place, NVIDIA robotics hackathon'],
    trade:['Oxford','Microsoft','Imperial College London','BNP Paribas','EWOR fellowship','FR8 residency','Relativity Collective Cohort 0','Oxford Seed Fund'],
    climate:['TUM','RWTH Aachen','Siemens','TenneT','Vattenfall','Microsoft','EXIST-Women scholarship','Climate Week NYC hackathon win'],
-   spatial:['TUM','Bosch','CARIAD (Volkswagen)','Dassault Systèmes','ELLIS summer school selection','ICLR research','Berlinale Talents selection','SCAD film challenge win'],
+   spatial:['TUM','Bosch','CARIAD (Volkswagen)','ICLR research'],
    supply:['TUM','TU Darmstadt','EPFL','Amazon Web Services','Snowflake','Deloitte','Former founding engineer','Inria research hackathon win'],
    finance:['HEC Paris','Ledger','Stripe community','Lazard','Jefferies','HEC excellence scholarship','Global Hermes AI Hackathon win'],
    hardware:['TUM','NTNU','UnternehmerTUM XPLORE','IEEE research','DAAD WISE scholarship','START Sprint win','KPMG pitch award'],

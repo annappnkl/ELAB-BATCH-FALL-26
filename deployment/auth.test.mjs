@@ -47,8 +47,8 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  };
  try{
  const publicHTML=await(await call('/')).text();assert.ok(publicHTML.includes('39 founders'));assert.ok(publicHTML.includes('workshop-background-card'));assert.ok(!publicHTML.includes('class="founder-portrait"'));assert.ok(publicHTML.includes('Meet the 39 founders'));assert.ok(publicHTML.includes('Become a Venture Scout'));assert.ok(!publicHTML.includes('available here from 18 November'));
- for(const text of ['EWOR fellowship','Relativity Collective Cohort 0','Former AI startup CTO','ELLIS summer school selection','Stripe community'])assert.ok(publicHTML.includes(text),text);
- for(const text of ['€7.8bn','Allianz','European Patent Office','Anthropic hackathon winner','CERN'])assert.ok(!publicHTML.includes(text),text);
+ for(const text of ['EWOR fellowship','Relativity Collective Cohort 0','Former AI startup CTO','Stripe community'])assert.ok(publicHTML.includes(text),text);
+ for(const text of ['ELLIS summer school selection','€7.8bn','Allianz','European Patent Office','Anthropic hackathon winner','CERN'])assert.ok(!publicHTML.includes(text),text);
  const adminCookie=await enter(adminToken),partnerCookie=await enter(partnerToken);
  assert.equal((await call('/invite?token='+partnerToken)).status,410);
  assert.equal((await call('/admin',partnerCookie)).status,403);
@@ -99,9 +99,9 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(!midtermHTML.includes('Founders from past batches'));
  assert.ok(midtermHTML.includes('<details><summary>Past E-Lab highlights</summary>'));
  assert.ok(leadHTML.includes('Founders from past batches'));
- assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,34);
- assert.ok(midtermHTML.includes('34 of 39 founders'));
- assert.ok(midtermHTML.includes('aria-label="34 founder profiles">34</span>'));
+ assert.equal((midtermHTML.match(/data-founder=/g)||[]).length,33);
+ assert.ok(midtermHTML.includes('33 of 39 founders'));
+ assert.ok(midtermHTML.includes('aria-label="33 founder profiles">33</span>'));
  assert.ok(midtermHTML.includes('Robot learning and factory automation<span class="filter-count" aria-label="5 founder profiles">5</span>'));
  assert.ok(midtermHTML.includes('class="batch-stats"'));
  assert.ok(midtermHTML.indexOf('aria-label="Stage distribution"')<midtermHTML.indexOf('aria-label="Batch verticals"'));
@@ -122,7 +122,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.ok(roboticsHTML.includes('Show all founders'));
  assert.ok(!roboticsHTML.includes('id="final"'));
  const invalidFilterHTML=await(await call('/?vertical=unknown',partnerCookie)).text();
- assert.equal((invalidFilterHTML.match(/data-founder=/g)||[]).length,34);
+ assert.equal((invalidFilterHTML.match(/data-founder=/g)||[]).length,33);
  const adminFilterHTML=await(await call('/?preview=partner&package=final&vertical=robotics',adminCookie)).text();
  assert.ok(adminFilterHTML.includes('preview=partner&amp;package=final&amp;vertical=trade#current-founders'));
  assert.ok(adminFilterHTML.includes('id="final"'));
@@ -139,7 +139,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  const finalInvite=await(await api('invite',{email:'final@example.test',role:'partner',package:'final',signedPaid:true,endDate:'2099-02-01',inviteDate:'2099-01-01'})).json();
  const finalCookie=await enter(new URL(finalInvite.link).searchParams.get('token'));
  const finalHTML=await(await call('/',finalCookie)).text();assert.ok(finalHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));assert.ok(!finalHTML.includes('available here from 18 November'));
- assert.equal((finalHTML.match(/data-founder=/g)||[]).length,34);
+ assert.equal((finalHTML.match(/data-founder=/g)||[]).length,33);
  assert.ok(finalHTML.includes('id="final"'));
  assert.ok(!finalHTML.includes('id="midterm"'));
  assert.ok(!finalHTML.includes('Venture Scout'));
