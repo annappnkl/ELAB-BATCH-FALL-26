@@ -59,6 +59,8 @@ Regenerate previews after changing page rendering, profiles, or styles. Run the 
 
 ## Latest session
 
+- 19 October 2026: Renamed the First Look statistics heading and navigation label to At a glance.
+
 - 19 October 2026: User specified the exact First Look title: First Look E-Lab Fall Batch '26. Applied to the page title and both page/access headings.
 
 - 19 October 2026: Renamed the /workshop page and password gate to First Look. Added the shared past-startup cards (Invertix, Spherecast, Tenmin, Tau Robotics, Explaino) below the vertical overview, plus a navigation link. Existing URL and password access remain in place.
