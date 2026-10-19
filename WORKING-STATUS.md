@@ -59,6 +59,8 @@ Regenerate previews after changing page rendering, profiles, or styles. Run the 
 
 ## Latest session
 
+- 19 October 2026: User confirmed 39 founders, superseding earlier 38-founder totals. Updated the shared count, Meet the 39 founders invitation, partner denominator, and local summary input. No additional founder profile or vertical allocation was supplied.
+
 - 19 October 2026: Ordered shared past-startup cards by founding year, newest first: Invertix (2026), Tenmin (2025), Tau Robotics (2024), Spherecast (2023), Explaino (2022).
 
 - 19 October 2026: Workshop hosting is currently unavailable. Kept the card visible but replaced its enquiry link with a muted, non-interactive Currently unavailable label. Speaker and hackathon enquiries remain active.
