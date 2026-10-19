@@ -59,6 +59,8 @@ Regenerate previews after changing page rendering, profiles, or styles. Run the 
 
 ## Latest session
 
+- 19 October 2026: User confirmed Explaino was founded in 2022. Added the founding-year label, regenerated previews, and prepared the correction for origin/main.
+
 - 19 October 2026: User authorized pushing the collaboration split, Explaino correction, and this handoff file to origin/main. Existing unrelated local files and the earlier preview-export script change are excluded from this commit.
 
 - 19 October 2026: Split collaboration options into three cards with separate email enquiries. Keynotes can be at Midterm or Final Pitch and do not include a jury seat. Hackathons welcome the wider ecosystem beyond E-Lab founders. Desktop cards use three columns with aligned buttons and stack on smaller screens. Previews regenerated; all four application tests passed. Not deployed.
