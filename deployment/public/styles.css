@@ -329,3 +329,13 @@ ul { list-style: none; padding: 0; margin: 0; }
 .site-nav-actions .nav-contact { color:white; background:var(--ink); border-color:var(--ink); }
 .site-nav-actions a:hover { opacity:.8; }
 @media(max-width:540px) { .site-nav { gap:12px; padding:20px 16px; flex-wrap:wrap; } .site-nav-brand { gap:12px; } .site-nav .brand-elab { width:64px; } .site-nav .brand-tumai { width:76px; } .site-nav-actions { gap:8px; margin-left:auto; } .site-nav-actions a { padding:10px 12px; font-size:12px; } }
+
+.alumni-founded { display:inline-block; margin-left:8px; font-size:14px; font-weight:400; letter-spacing:0; color:var(--muted); vertical-align:middle; }
+
+/* Shared workshop overview on lead and partner pages. */
+.talent-overview { background:var(--paper); margin-bottom:0; }
+.talent-overview .workshop-subtext { margin:0 0 20px; font-size:17px; line-height:1.6; color:var(--muted); }
+.talent-overview .workshop-background-card { height:auto; }
+.collaboration-section .workshop-background-card p { font-size:17px; line-height:1.65; color:var(--muted); margin:20px 0 28px; }
+.vertical-partner-invite { margin:0; padding:32px max(clamp(24px,6vw,80px),calc((100% - 1440px)/2)) 64px; }
+.selected-founders .vertical-stats { margin:24px 0 36px; }

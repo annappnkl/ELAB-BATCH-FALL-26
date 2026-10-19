@@ -46,8 +46,8 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
   assert.equal((await post('/verify',codeBody)).status,410);return res.headers.get('set-cookie').split(';')[0];
  };
  try{
- const publicHTML=await(await call('/')).text();assert.ok(publicHTML.includes('38 founders'));assert.ok(publicHTML.includes('founder-card'));assert.ok(!publicHTML.includes('class="founder-portrait"'));assert.ok(publicHTML.includes('Meet the 38 founders'));assert.ok(publicHTML.includes('Become a Venture Scout'));assert.ok(!publicHTML.includes('available here from 18 November'));
- for(const text of ['EWOR Fellow','Relativity Collective Cohort 0','Former CTO of Tenmin','Selected for ELLIS','Stripe Community Builder'])assert.ok(publicHTML.includes(text),text);
+ const publicHTML=await(await call('/')).text();assert.ok(publicHTML.includes('38 founders'));assert.ok(publicHTML.includes('workshop-background-card'));assert.ok(!publicHTML.includes('class="founder-portrait"'));assert.ok(publicHTML.includes('Meet the 38 founders'));assert.ok(publicHTML.includes('Become a Venture Scout'));assert.ok(!publicHTML.includes('available here from 18 November'));
+ for(const text of ['EWOR fellowship','Relativity Collective Cohort 0','Former AI startup CTO','ELLIS summer school selection','Stripe community'])assert.ok(publicHTML.includes(text),text);
  for(const text of ['€7.8bn','Allianz','European Patent Office','Anthropic hackathon winner','CERN'])assert.ok(!publicHTML.includes(text),text);
  const adminCookie=await enter(adminToken),partnerCookie=await enter(partnerToken);
  assert.equal((await call('/invite?token='+partnerToken)).status,410);
@@ -92,7 +92,7 @@ test('invitation access, admin controls, tier previews, expiry, and revocation',
  assert.equal((await call('/invite?token='+pendingToken)).status,410);
  const inv=await(await api('invite',{email:'guest@example.test',role:'teaser',inviteDate:'2099-01-01'})).json();assert.ok(inv.link);
  const teaserCookie=await enter(new URL(inv.link).searchParams.get('token'));
- const leadHTML=await(await call('/',teaserCookie)).text();assert.ok(leadHTML.includes('founder-card'));assert.ok(leadHTML.includes('Meet the 38 founders'));assert.ok(leadHTML.includes('Venture Champion'));assert.ok(leadHTML.includes('Week of 23 November 2026'));assert.ok(!leadHTML.includes('available here from 18 November'));
+ const leadHTML=await(await call('/',teaserCookie)).text();assert.ok(leadHTML.includes('workshop-background-card'));assert.ok(leadHTML.includes('Meet the 38 founders'));assert.ok(leadHTML.includes('Venture Champion'));assert.ok(leadHTML.includes('Week of 23 November 2026'));assert.ok(!leadHTML.includes('available here from 18 November'));
  const midtermHTML=await(await call('/',partnerCookie)).text();assert.ok(midtermHTML.includes('available here from 18 November'));assert.ok(midtermHTML.includes('class="founder-portrait"'));assert.ok(!midtermHTML.includes('The Final lineup and detailed pitch preview will appear here when confirmed.'));
  assert.ok(!adminHTML.includes('value="both"'));
  assert.equal((await api('invite',{email:'both@example.test',role:'partner',package:'both',signedPaid:true,endDate:'2099-02-01',inviteDate:'2099-01-01'})).status,400);

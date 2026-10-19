@@ -2,6 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHmac} from 'node:crypto';
 import handler from './api/index.js';
+import {batchPage} from './lib/pages.js';
+import {audienceStats,stageSummary} from './lib/workshop.js';
 test('workshop password, isolated access, private portraits, and vertical filters',async()=>{
  process.env.SESSION_SECRET='workshop-test-secret-with-at-least-32-characters';
  process.env.APP_ORIGIN='https://workshop.test';
@@ -28,4 +30,20 @@ test('workshop password, isolated access, private portraits, and vertical filter
  const expired='elab_workshop='+payload+'.'+createHmac('sha256',process.env.SESSION_SECRET).update(payload).digest('base64url');
  assert.ok(!(await(await call('/workshop',expired)).text()).includes('data-founder='));
  assert.equal((await call('/workshop/logout',cookie,{})).headers.get('set-cookie').includes('Max-Age=0'),true);
+});
+
+test('lead and partner pages share workshop statistics and curated vertical cards',()=>{
+ const workshop=batchPage({partner:true,workshop:true});
+ const cards=html=>html.match(/<div class="workshop-background-grid">[\s\S]*?<\/div><\/section>/)?.[0];
+ const lead=batchPage();
+ for(const page of [lead,batchPage({partner:true}),batchPage({partner:true,package:'final'})]){
+  assert.ok(page.includes(audienceStats));
+  assert.ok(page.includes(stageSummary));
+  assert.equal(cards(page),cards(workshop));
+  assert.equal((cards(page).match(/class="workshop-background-card"/g)||[]).length,9);
+  assert.ok(page.indexOf(stageSummary)<page.indexOf('Backgrounds by vertical'));
+  assert.ok(!page.includes('11 Ideation'));
+ }
+ for(const text of ['Become a workshop host or speaker','Partner on a hackathon','Workshop%20host%20%2F%20speaker','Hackathon%20partnership'])assert.ok(lead.includes(text),text);
+ assert.ok(!batchPage({partner:true}).includes('Become a workshop host or speaker'));
 });
