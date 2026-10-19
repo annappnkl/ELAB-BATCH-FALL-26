@@ -59,6 +59,8 @@ Regenerate previews after changing page rendering, profiles, or styles. Run the 
 
 ## Latest session
 
+- 19 October 2026: Workshop hosting is currently unavailable. Kept the card visible but replaced its enquiry link with a muted, non-interactive Currently unavailable label. Speaker and hackathon enquiries remain active.
+
 - 19 October 2026: Renamed the First Look statistics heading and navigation label to At a glance.
 
 - 19 October 2026: User specified the exact First Look title: First Look E-Lab Fall Batch '26. Applied to the page title and both page/access headings.

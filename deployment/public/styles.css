@@ -344,3 +344,5 @@ ul { list-style: none; padding: 0; margin: 0; }
 .collaboration-section .workshop-background-card { display:flex; flex-direction:column; align-items:flex-start; }
 .collaboration-section .package-cta { margin-top:auto; }
 @media(max-width:1000px) { .collaboration-section .workshop-background-grid { grid-template-columns:1fr; } }
+
+.package-cta-unavailable, .package-cta-unavailable:hover { background:#eeeaf3; color:var(--muted); cursor:default; }

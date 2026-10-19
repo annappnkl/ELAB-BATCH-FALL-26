@@ -44,6 +44,8 @@ test('lead and partner pages share workshop statistics and curated vertical card
   assert.ok(page.indexOf(stageSummary)<page.indexOf('Backgrounds by vertical'));
   assert.ok(!page.includes('11 Ideation'));
  }
- for(const text of ['Become a workshop host','Become a keynote speaker','Partner on a hackathon','Workshop%20host','Keynote%20speaker%20(Midterm%20or%20Final%20Pitch)','A speaking slot does not include a jury seat.','open beyond E-Lab founders'])assert.ok(lead.includes(text),text);
+ for(const text of ['Currently unavailable','Become a keynote speaker','Partner on a hackathon','Keynote%20speaker%20(Midterm%20or%20Final%20Pitch)','A speaking slot does not include a jury seat.','open beyond E-Lab founders'])assert.ok(lead.includes(text),text);
+ assert.ok(!lead.includes('Workshop%20host'));
+ assert.ok(lead.includes('class="package-cta package-cta-unavailable" aria-disabled="true"'));
  assert.ok(!batchPage({partner:true}).includes('Become a keynote speaker'));
 });
