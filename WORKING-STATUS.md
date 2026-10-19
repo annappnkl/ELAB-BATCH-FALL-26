@@ -59,6 +59,8 @@ Regenerate previews after changing page rendering, profiles, or styles. Run the 
 
 ## Latest session
 
+- 19 October 2026: Renamed the /workshop page and password gate to First Look. Added the shared past-startup cards (Invertix, Spherecast, Tenmin, Tau Robotics, Explaino) below the vertical overview, plus a navigation link. Existing URL and password access remain in place.
+
 - 19 October 2026: User confirmed Explaino was founded in 2022. Added the founding-year label, regenerated previews, and prepared the correction for origin/main.
 
 - 19 October 2026: User authorized pushing the collaboration split, Explaino correction, and this handoff file to origin/main. Existing unrelated local files and the earlier preview-export script change are excluded from this commit.
